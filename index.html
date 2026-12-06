@@ -313,55 +313,67 @@
       }
     ];
 
-    // Grammar & Interrogative Sentence Builder Questions (from Whiteboard + Printout)
+    // Grammar & Interrogative Sentence Builder Questions (Thursday Quiz Scope: p.13 + Whiteboard, excl. 疑問文(3) 呢)
     const GRAMMAR_QUESTIONS = [
       {
         id: 'gr-build-1',
         type: 'builder',
-        badge: '疑問文を作る（吗）',
+        badge: '疑問文(1)を作る（吗）',
         prompt: '「あなたは日本人ですか？」を中国語に並べ替えよう！',
-        subHint: '板書：A 是 B 吗？（SVO＋吗）',
-        tiles: ['你', '是', '日本人', '吗？', '不是', '呢？'],
+        subHint: 'p.13 疑問文(1)：A 是 B 吗？（SVO＋吗）',
+        tiles: ['你', '是', '日本人', '吗？', '不是', '哪国人'],
         answerSeq: ['你', '是', '日本人', '吗？'],
         answer: '你是日本人吗？',
-        explanation: 'Nǐ shì Rìběn rén ma?（あなたは日本人ですか？）\n肯定文「A 是 B」の末尾に「吗？」を付けるだけで疑問文になります！',
+        explanation: 'Nǐ shì Rìběnrén ma?（あなたは日本人ですか？）\n肯定文「A 是 B」の末尾に「吗？」を付けるだけで疑問文になります！',
         speakText: '你是日本人吗？'
+      },
+      {
+        id: 'gr-build-naguo',
+        type: 'builder',
+        badge: '疑問文(1)を作る（哪）',
+        prompt: '「あなたはどこの国の人ですか？」を中国語に並べ替えよう！',
+        subHint: 'p.13 疑問文(1)：疑問詞「哪（どの）」を使うときは「吗」不要！',
+        tiles: ['你', '是', '哪国人？', '吗？', '我', '不是'],
+        answerSeq: ['你', '是', '哪国人？'],
+        answer: '你是哪国人？',
+        explanation: 'Nǐ shì nǎguórén?（あなたはどこの国の人ですか？）\n疑問詞「哪」があるので文末に「吗」は付けません！超頻出です。',
+        speakText: '你是哪国人？'
+      },
+      {
+        id: 'gr-build-neg-cn',
+        type: 'builder',
+        badge: '否定文を作る（不是）',
+        prompt: '「私は中国人ではありません。」を中国語に並べ替えよう！',
+        subHint: 'p.13 否定：A 不是 B.（不は2声 bú に変化！）',
+        tiles: ['我', '不是', '中国人。', '是', '吗？'],
+        answerSeq: ['我', '不是', '中国人。'],
+        answer: '我不是中国人。',
+        explanation: 'Wǒ bú shì Zhōngguórén.（私は中国人ではありません）\n「是（shì）」が4声なので、前の「不」は2声（bú）に変化します！',
+        speakText: '我不是中国人。'
+      },
+      {
+        id: 'gr-build-svo',
+        type: 'builder',
+        badge: '基本語順（SVO）',
+        prompt: '「私は日本人です。」を基本語順（主語＋動詞＋目的語）で並べよう！',
+        subHint: 'p.13 基本語順：SVO（A 是 B.）',
+        tiles: ['我', '是', '日本人。', '不是', '吗？'],
+        answerSeq: ['我', '是', '日本人。'],
+        answer: '我是日本人。',
+        explanation: 'Wǒ shì Rìběnrén.（私は日本人です）\n主語(我)＋動詞(是)＋目的語(日本人)のSVO語順が基本です。',
+        speakText: '我是日本人。'
       },
       {
         id: 'gr-build-2',
         type: 'builder',
-        badge: '疑問文を作る（名前）',
+        badge: '名前の疑問文（什么）',
         prompt: '「あなたの名前は何ですか？」を中国語に並べ替えよう！',
-        subHint: 'ひっかけ注意：疑問詞「什么」があるときは…？',
+        subHint: 'ひっかけ注意：疑問詞「什么」があるときは「吗」不要！',
         tiles: ['你', '叫', '什么', '名字？', '吗？', '是'],
         answerSeq: ['你', '叫', '什么', '名字？'],
         answer: '你叫什么名字？',
         explanation: 'Nǐ jiào shénme míngzi?\n「什么（何）」のような疑問詞が入る文には、文末に「吗」を付けません！',
         speakText: '你叫什么名字？'
-      },
-      {
-        id: 'gr-build-3',
-        type: 'builder',
-        badge: '疑問文を作る（呢）',
-        prompt: '「あなたのパスポートはどこですか？（パスポートは？）」を作ろう！',
-        subHint: 'プリント：疑問文(3)「〜呢？」',
-        tiles: ['你的', '护照', '呢？', '吗？', '是'],
-        answerSeq: ['你的', '护照', '呢？'],
-        answer: '你的护照呢？',
-        explanation: 'Nǐ de hùzhào ne?（あなたのパスポートは？）\n名詞＋「呢？」で「〜はどこ？／〜は？」と尋ねる省略疑問文になります。',
-        speakText: '你的护照呢？'
-      },
-      {
-        id: 'gr-build-4',
-        type: 'builder',
-        badge: '疑問文を作る（呢）',
-        prompt: '「私は王麗といいます。あなたは？」を並べ替えよう！',
-        subHint: 'プリント：我叫王丽。〜',
-        tiles: ['我', '叫', '王丽。', '你', '呢？', '吗？'],
-        answerSeq: ['我', '叫', '王丽。', '你', '呢？'],
-        answer: '我叫王丽。你呢？',
-        explanation: 'Wǒ jiào Wáng Lì. Nǐ ne?\n前の話題を受けて「あなたは？」と聞き返すときは「你呢？」を使います。',
-        speakText: '我叫王丽。你呢？'
       },
       {
         id: 'gr-build-5',
@@ -374,18 +386,6 @@
         answer: '您贵姓？',
         explanation: 'Nín guìxìng?（ご名字は？）\n丁寧な「您」＋「贵姓？」で聞きます。答え方は「我姓森，叫森理香。」のようにまず名字から！',
         speakText: '您贵姓？'
-      },
-      {
-        id: 'gr-build-6',
-        type: 'builder',
-        badge: '否定文を作る（不是）',
-        prompt: '「私は日本人ではありません。」を中国語に並べ替えよう！',
-        subHint: '板書：A 不是 B.（不の声調にも注意！）',
-        tiles: ['我', '不是', '日本人。', '是', '吗？'],
-        answerSeq: ['我', '不是', '日本人。'],
-        answer: '我不是日本人。',
-        explanation: 'Wǒ bú shì Rìběn rén.\n「是（shì）」は4声なので、前の「不」は2声の「bú」に変化します！',
-        speakText: '我不是日本人。'
       },
       {
         id: 'gr-mcq-bu',
@@ -404,20 +404,52 @@
         speakText: '不是，不谢'
       },
       {
+        id: 'gr-mcq-zanmen',
+        type: 'memo',
+        badge: 'p.13 人称代詞・手書きメモ',
+        prompt: 'p.13 の「我们（wǒmen）」と「咱们（zánmen）」の違いとして、手書きメモにある正しい特徴は？',
+        highlight: '咱们 zánmen ＝ ？',
+        answer: '聞き手を含む「私たち」',
+        options: [
+          '聞き手を含む「私たち」',
+          '聞き手を含まない「私たち」',
+          '目上の人に対する丁寧な「あなたたち」',
+          'モノ・動物を指す「それら」'
+        ],
+        explanation: '手書きメモ「ききてをふくむ」の通り！咱们（zánmen）は話し相手も含めた「私たち」です。ちなみにモノ・動物は「它 / 它们（tā / tāmen）」！',
+        speakText: '咱们'
+      },
+      {
         id: 'gr-mcq-nin',
         type: 'memo',
-        badge: '板書・人称代名詞の罠',
+        badge: '板書・人称代詞の罠',
         prompt: '板書で先生が大きく「✕」をつけていた、原則使わない複数形はどれ？',
         highlight: '我→我们 / 你→你们 / 他→他们',
         answer: '您们（您の複数形）',
         options: [
           '您们（您の複数形）',
           '咱们（zánmen：私たち）',
-          '同学们（tóngxué men）',
-          '她们（tāmen：彼女たち）'
+          '它们（tāmen：それら）',
+          '同学们（tóngxué men）'
         ],
-        explanation: '敬称の「您（nín）」には原則「们」を付けて「您们」にしません！一方、咱们（聞き手も含む私たち）や同学们（〜たち）はよく使います。',
+        explanation: '敬称の「您（nín）」には原則「们」を付けて「您们」にしません！一方、咱们・它们・同学们は使います。',
         speakText: '同学们'
+      },
+      {
+        id: 'gr-mcq-manzou',
+        type: 'memo',
+        badge: 'p.13 単語・手書きメモ',
+        prompt: 'p.13 上部の手書きメモより！「客气（kèqi）」と「慢走（màn zǒu）」の意味の正しい組み合わせは？',
+        highlight: '客气 kèqi ／ 慢走 màn zǒu',
+        answer: '客气＝遠慮する ／ 慢走＝お気をつけて',
+        options: [
+          '客气＝遠慮する ／ 慢走＝お気をつけて',
+          '客气＝ありがとう ／ 慢走＝さようなら',
+          '客气＝元気だ ／ 慢走＝急いで行く',
+          '客气＝お客さん ／ 慢走＝散歩する'
+        ],
+        explanation: '手書きメモの通り！客气(kèqi)＝遠慮する、慢走(màn zǒu)＝お気をつけて（慢＝遅い＋走＝歩く・ここから離れる）。',
+        speakText: '慢走'
       },
       {
         id: 'gr-mcq-ans',
@@ -429,7 +461,7 @@
         options: [
           '是。（shì.）／ 不是。（bú shì.）',
           '吗。（ma.）／ 不吗。（bù ma.）',
-          '呢。（ne.）／ 不呢。（bù ne.）',
+          '哪。（nǎ.）／ 不哪。（bù nǎ.）',
           '叫。（jiào.）／ 不叫。（bú jiào.）'
         ],
         explanation: '「是」を使った疑問文（A是B吗？）には、動詞の「是。」（はい）／「不是。」（いいえ）で答えます！',
@@ -789,12 +821,16 @@
         title = 'リスニング特訓（全範囲）';
         queue = shuffle(state.vocab).slice(0, 8).map(item => buildQuestion(item, 'listening'));
       } else {
-        title = '総合小テスト（全範囲＋建物編）';
-        const picked = shuffle(state.vocab).slice(0, 8);
+        title = '木曜小テスト 本番模擬（12問）';
+        const thursdayVocab = state.vocab.filter(v => v.group !== 'building');
+        const pickedVocab = shuffle(thursdayVocab).slice(0, 6);
         const modes = ['jp-to-pinyin', 'hanzi-to-jp', 'listening', 'jp-to-hanzi'];
-        queue = picked.map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
-        const memoPicked = shuffle(MEMO_QUESTIONS).slice(0, 2).map(q => ({ ...q, options: shuffle(q.options) }));
-        queue = shuffle([...queue, ...memoPicked]);
+        const vocabQs = pickedVocab.map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
+        const grammarBuilders = shuffle(GRAMMAR_QUESTIONS.filter(q => q.type === 'builder')).slice(0, 3).map(q => ({ ...q, tiles: shuffle(q.tiles) }));
+        const grammarMcqs = shuffle(GRAMMAR_QUESTIONS.filter(q => q.type === 'memo')).slice(0, 2).map(q => ({ ...q, options: shuffle(q.options) }));
+        const nonBuildingMemos = MEMO_QUESTIONS.filter(m => m.id !== 'memo-fandian' && m.id !== 'memo-youju');
+        const memoOne = shuffle(nonBuildingMemos).slice(0, 1).map(q => ({ ...q, options: shuffle(q.options) }));
+        queue = shuffle([...vocabQs, ...grammarBuilders, ...grammarMcqs, ...memoOne]);
       }
 
       state.quiz = {
@@ -939,113 +975,141 @@
 
     function renderHomeView() {
       const completed = new Set(state.progress.completedLessons || []);
-      const lessons = [
+      const thursdayLessons = [
+        {
+          id: 'unit4',
+          num: '最優先・文法',
+          title: '疑問文(1)・否定・人称代詞（並べ替え）',
+          desc: '吗・哪国人・不是・不の声調・咱们・慢走',
+          btnClass: 'btn-green',
+          icon: '🧩'
+        },
         {
           id: 'unit1',
-          num: 'STEP 1',
+          num: '単語 1',
           title: '国・国籍マスター（1〜7）',
           desc: '中国人・日本人・美国人〜韩国人',
-          btnClass: 'btn-green',
-          offset: 'self-center',
+          btnClass: 'btn-blue',
           icon: '🌏'
         },
         {
           id: 'unit2',
-          num: 'STEP 2',
+          num: '単語 2',
           title: '学校・人＋手書きメモ（8〜12）',
           desc: '老师・学生〜高中生＆軽声・üルール',
           btnClass: 'btn-blue',
-          offset: 'self-end',
           icon: '🏫'
-        },
-        {
-          id: 'unit3',
-          num: 'STEP 3',
-          title: '建物編マスター（6語）',
-          desc: '车站・机场・银行・医院・邮局・饭店',
-          btnClass: 'btn-red',
-          offset: 'self-start',
-          icon: '🏢'
-        },
-        {
-          id: 'unit4',
-          num: 'STEP 4',
-          title: '疑問文・文法特訓（並べ替え）',
-          desc: '吗・呢・什么・不是・不の声調変化',
-          btnClass: 'btn-green',
-          offset: 'self-end',
-          icon: '🧩'
-        },
-        {
-          id: 'listening',
-          num: 'STEP 5',
-          title: 'リスニング特訓',
-          desc: '中国語ネイティブ音声だけで当てる',
-          btnClass: 'btn-purple',
-          offset: 'self-start',
-          icon: '🎧'
-        },
-        {
-          id: 'all',
-          num: 'FINAL',
-          title: '総合小テスト（全範囲ランダム）',
-          desc: '国・学校・建物編＋メモから10問出題',
-          btnClass: 'btn-gold',
-          offset: 'self-center',
-          icon: '🏆'
         }
       ];
 
+      const thursdayDoneCount = ['unit4', 'unit1', 'unit2', 'all'].filter(id => completed.has(id)).length;
+
       return `
         ${renderTopStatsBar()}
-        <main class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-5 space-y-5">
-          <!-- Unit Banner -->
+        <main class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-5">
+          <!-- Next Thursday Quiz Hero Card (Unmistakable for Classmates!) -->
           <div class="rounded-3xl bg-gradient-to-br from-[#58CC02] to-[#46A302] p-5 text-white shadow-md relative overflow-hidden">
-            <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <div class="inline-block bg-white/20 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">今回の小テスト範囲</div>
-                <h1 class="text-xl font-black leading-snug">第1回 単語テスト攻略</h1>
-                <p class="text-xs font-bold text-white/90 mt-1">単語${state.vocab.length}語＋建物編＋疑問文並べ替え対応</p>
+                <div class="inline-flex items-center gap-1 bg-amber-300 text-amber-950 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2 shadow-sm">
+                  <span>📅</span> 次の木曜小テスト範囲
+                </div>
+                <h1 class="text-xl font-black leading-snug">まずはここをやればOK！</h1>
+                <p class="text-xs font-bold text-white/95 mt-1 leading-relaxed">
+                  国・学校12単語 ＋ p.13文法（疑問文①・否定・人称代詞・板書）<br>
+                  <span class="text-amber-200">※ 建物編・疑問文(3)「呢」は範囲外に分離済</span>
+                </p>
               </div>
-              <div class="animate-float">${mascotSVG('excited', 64)}</div>
+              <div class="animate-float shrink-0">${mascotSVG('excited', 58)}</div>
+            </div>
+
+            <div class="mt-4 flex items-center gap-2">
+              <button data-start-lesson="all" class="btn-3d btn-gold flex-1 py-3 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
+                <span>🏆</span> 木曜小テスト 本番模擬（12問）
+              </button>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-[11px] font-extrabold text-white/90">
+              <span>木曜範囲クリア進捗</span>
+              <span>${thursdayDoneCount} / 4 クリア</span>
+            </div>
+            <div class="mt-1 h-2 bg-black/20 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: ${Math.max(8, Math.round((thursdayDoneCount / 4) * 100))}%"></div>
             </div>
           </div>
 
-          <!-- Duolingo-style Winding Path -->
-          <div class="py-2 flex flex-col items-center space-y-5">
-            ${lessons.map((l, idx) => {
-              const isDone = completed.has(l.id);
-              return `
-                <div class="w-[92%] max-w-sm ${l.offset} transition-transform">
-                  <button data-start-lesson="${l.id}" class="w-full text-left flex items-center gap-4 p-3.5 rounded-3xl bg-white border-2 ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
-                    <div class="btn-3d ${l.btnClass} w-16 h-16 rounded-full flex items-center justify-center text-2xl shrink-0 relative">
+          <!-- Thursday Scope Section -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#58CC02] inline-block"></span>
+                木曜小テスト パート別対策
+              </h2>
+              <span class="text-[11px] font-bold text-slate-400">上から順に攻略</span>
+            </div>
+
+            <div class="space-y-3">
+              ${thursdayLessons.map(l => {
+                const isDone = completed.has(l.id);
+                return `
+                  <button data-start-lesson="${l.id}" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-3xl bg-white border-2 ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
+                    <div class="btn-3d ${l.btnClass} w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 relative">
                       ${l.icon}
-                      ${isDone ? '<span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
+                      ${isDone ? '<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
                     </div>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${l.num}</span>
+                        <span class="text-[10px] font-black tracking-wider px-2 py-0.5 rounded-md ${l.id === 'unit4' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${l.num}</span>
                         ${isDone ? '<span class="text-[10px] font-black text-emerald-600">クリア済</span>' : ''}
                       </div>
-                      <div class="text-base font-black text-slate-800 mt-0.5 truncate">${l.title}</div>
+                      <div class="text-[15px] font-black text-slate-800 mt-0.5 truncate">${l.title}</div>
                       <div class="text-xs font-medium text-slate-500 truncate">${l.desc}</div>
                     </div>
                     <span class="text-slate-300 font-black text-lg pr-1">›</span>
                   </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
 
-          <!-- Quick Note Card -->
+          <!-- Out of Thursday Scope / Extra Practice Section -->
+          <section class="space-y-2.5">
+            <div class="px-1 flex items-center justify-between">
+              <h2 class="text-sm font-black text-slate-500">📚 木曜テスト範囲外（復習・追加トレ）</h2>
+            </div>
+            <button data-start-lesson="unit3" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-3xl bg-white border-2 ${completed.has('unit3') ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
+              <div class="btn-3d btn-red w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 relative">
+                🏢
+                ${completed.has('unit3') ? '<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[15px] font-black text-slate-800 truncate">建物編マスター（6語）</div>
+                <div class="text-xs font-medium text-slate-500 truncate">车站・机场・银行・医院・邮局・饭店</div>
+              </div>
+              <span class="text-slate-300 font-black text-lg pr-1">›</span>
+            </button>
+            <button data-start-lesson="listening" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-3xl bg-white border-2 ${completed.has('listening') ? 'border-purple-300 bg-purple-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
+              <div class="btn-3d btn-purple w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 relative">
+                🎧
+                ${completed.has('listening') ? '<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[15px] font-black text-slate-800 truncate">リスニング特訓（全単語）</div>
+                <div class="text-xs font-medium text-slate-500 truncate">中国語ネイティブ音声だけで当てる</div>
+              </div>
+              <span class="text-slate-300 font-black text-lg pr-1">›</span>
+            </button>
+          </section>
+
+          <!-- Quick Cheat Sheet for Thursday -->
           <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4">
             <div class="flex items-center gap-2 text-amber-800 font-black text-sm mb-1.5">
-              <span>✏️</span> プリント手書きメモの要点
+              <span>⚡</span> 木曜テスト直前チェック（絶対出るポイント）
             </div>
-            <ul class="text-xs font-bold text-amber-900/80 space-y-1.5 leading-relaxed">
-              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">j, q, x + u → "ü"</span>（学生 xué の u は ü の音！）</li>
-              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">留学生・大学生の shēng</span> は普通語では軽声になることも</li>
-              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">饭店 fàndiàn</span> ＝ ホテル（レストラン）</li>
+            <ul class="text-xs font-bold text-amber-900/85 space-y-1.5 leading-relaxed">
+              <li>・疑問文(1)：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">你是日本人吗？</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">你是哪国人？</span>（哪には吗不要！）</li>
+              <li>・否定＆声調：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">我不是(bú shì)中国人。</span>（4声の前で不は2声）</li>
+              <li>・人称代詞：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">咱们＝聞き手含む</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">您们✕</span></li>
+              <li>・メモ：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">j,q,x+u→ü</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">客气＝遠慮する</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">慢走＝お気をつけて</span></li>
             </ul>
           </div>
         </main>
@@ -1124,14 +1188,14 @@
             </div>
           </div>
 
-          <!-- Whiteboard Grammar & Interrogative Summary -->
+          <!-- Whiteboard & p.13 Grammar Summary (Thursday Quiz Scope) -->
           <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-2">
-            <div class="text-sm font-black text-sky-900">🧩 板書まとめ：疑問文・否定文の作り方</div>
+            <div class="text-sm font-black text-sky-900">🧩 木曜小テスト範囲：p.13 语法＆板書まとめ</div>
             <div class="bg-white rounded-xl p-3 border border-sky-200 text-xs text-slate-700 space-y-2 leading-relaxed">
-              <div><span class="font-black text-sky-700">① 是述語文（肯定・否定・疑問）</span><br>肯定：A 是 B.（我是日本人。）<br>否定：A 不是 B.（我不是日本人。）<br>疑問：A 是 B 吗？（你是日本人吗？）→ 答え：是。/ 不是。</div>
-              <div><span class="font-black text-sky-700">② 「不」の声調変化</span><br>後ろが 1・2・3声 → <b>bù</b>（変化なし：不吃 bù chī）<br>後ろが 4声 → <b>bú</b>（2声に変化：不是 bú shì / 不谢 bú xiè）</div>
-              <div><span class="font-black text-sky-700">③ 名前の聞き方・呢の疑問文</span><br>・您贵姓？（丁寧）→ 我姓森，叫森理香。<br>・你叫什么名字？（※疑問詞があるので「吗」は付けない！）<br>・我叫王丽。你呢？（あなたは？）/ 你的护照呢？（パスポートは？）</div>
-              <div><span class="font-black text-sky-700">④ 人称代名詞の注意点</span><br>我→我们(咱们) / 你→你们 / 他・她→他们・她们 / 同学们<br>※ <b>「您们」は原則使わない（板書✕）</b></div>
+              <div><span class="font-black text-sky-700">① 基本語順（SVO）＆疑問文(1)</span><br>肯定：我是日本人。（Wǒ shì Rìběnrén.）<br>疑問(吗)：你是日本人吗？（Nǐ shì Rìběnrén ma?）→ 答え：是。/ 不是。<br>疑問(哪)：你是哪国人？（Nǐ shì nǎguórén? ※疑問詞があるので「吗」不要！）</div>
+              <div><span class="font-black text-sky-700">② 否定＆「不」の声調変化</span><br>否定：我不是中国人。（Wǒ bú shì Zhōngguórén.）<br>後ろが 1・2・3声 → <b>bù</b>（不吃 bù chī）／ 後ろが 4声 → <b>bú</b>（不是 bú shì / 不谢 bú xiè）</div>
+              <div><span class="font-black text-sky-700">③ 人称代詞（p.13）＆手書きメモ</span><br>我→我们 / <b>咱们 zánmen（聞き手を含む）</b><br>你・您→你们（<b>※「您们」は✕</b>）<br>他・她・它(tā) → 他们・她们・它们(tāmen) ／ 同学们</div>
+              <div><span class="font-black text-sky-700">④ 名前の聞き方＆p.13単語メモ</span><br>・您贵姓？→ 我姓森，叫森理香。／ 你叫什么名字？（吗不要）<br>・客气 kèqi＝遠慮する ／ 慢走 màn zǒu＝お気をつけて</div>
             </div>
           </div>
         </main>
