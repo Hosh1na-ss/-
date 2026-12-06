@@ -809,28 +809,23 @@
         queue = shuffle(pool).map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
         const buildingMemos = MEMO_QUESTIONS.filter(m => m.id === 'memo-fandian' || m.id === 'memo-youju');
         buildingMemos.forEach(m => queue.push({ ...m, options: shuffle(m.options) }));
-      } else if (lessonId === 'unit4') {
-        title = 'レッスン4：疑問文・文法特訓';
+      } else if (lessonId === 'unit4_build') {
+        title = '木曜対策①：疑問文・否定文 並べ替え（6問）';
+        queue = shuffle(GRAMMAR_QUESTIONS.filter(q => q.type === 'builder')).map(q => ({ ...q, tiles: shuffle(q.tiles) }));
+      } else if (lessonId === 'unit4_mcq') {
+        title = '木曜対策②：板書・p.13 ルール＆単語4択（5問）';
+        queue = shuffle(GRAMMAR_QUESTIONS.filter(q => q.type === 'memo')).map(q => ({ ...q, options: shuffle(q.options) }));
+      } else if (lessonId === 'listening') {
+        title = 'リスニング特訓（全単語）';
+        queue = shuffle(state.vocab).slice(0, 8).map(item => buildQuestion(item, 'listening'));
+      } else {
+        title = '木曜小テスト 本番模擬（全11問）';
         queue = shuffle(GRAMMAR_QUESTIONS).map(q => {
           if (q.type === 'builder') {
             return { ...q, tiles: shuffle(q.tiles) };
           }
           return { ...q, options: shuffle(q.options) };
         });
-      } else if (lessonId === 'listening') {
-        title = 'リスニング特訓（全範囲）';
-        queue = shuffle(state.vocab).slice(0, 8).map(item => buildQuestion(item, 'listening'));
-      } else {
-        title = '木曜小テスト 本番模擬（12問）';
-        const thursdayVocab = state.vocab.filter(v => v.group !== 'building');
-        const pickedVocab = shuffle(thursdayVocab).slice(0, 6);
-        const modes = ['jp-to-pinyin', 'hanzi-to-jp', 'listening', 'jp-to-hanzi'];
-        const vocabQs = pickedVocab.map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
-        const grammarBuilders = shuffle(GRAMMAR_QUESTIONS.filter(q => q.type === 'builder')).slice(0, 3).map(q => ({ ...q, tiles: shuffle(q.tiles) }));
-        const grammarMcqs = shuffle(GRAMMAR_QUESTIONS.filter(q => q.type === 'memo')).slice(0, 2).map(q => ({ ...q, options: shuffle(q.options) }));
-        const nonBuildingMemos = MEMO_QUESTIONS.filter(m => m.id !== 'memo-fandian' && m.id !== 'memo-youju');
-        const memoOne = shuffle(nonBuildingMemos).slice(0, 1).map(q => ({ ...q, options: shuffle(q.options) }));
-        queue = shuffle([...vocabQs, ...grammarBuilders, ...grammarMcqs, ...memoOne]);
       }
 
       state.quiz = {
@@ -977,16 +972,27 @@
       const completed = new Set(state.progress.completedLessons || []);
       const thursdayLessons = [
         {
-          id: 'unit4',
-          num: '最優先・文法',
-          title: '疑問文(1)・否定・人称代詞（並べ替え）',
-          desc: '吗・哪国人・不是・不の声調・咱们・慢走',
+          id: 'unit4_build',
+          num: '木曜・並べ替え',
+          title: '疑問文(1)・否定文を作る（6問）',
+          desc: '你是日本人吗？・你是哪国人？・我不是中国人。・名前',
           btnClass: 'btn-green',
           icon: '🧩'
         },
         {
+          id: 'unit4_mcq',
+          num: '木曜・板書＆p.13',
+          title: '声調変化・人称代詞・単語メモ（5問）',
+          desc: '不の声調(bú/bù)・咱们・您们✕・客气・慢走・答え方',
+          btnClass: 'btn-blue',
+          icon: '✏️'
+        }
+      ];
+
+      const extraLessons = [
+        {
           id: 'unit1',
-          num: '単語 1',
+          num: '復習・単語 1',
           title: '国・国籍マスター（1〜7）',
           desc: '中国人・日本人・美国人〜韩国人',
           btnClass: 'btn-blue',
@@ -994,20 +1000,36 @@
         },
         {
           id: 'unit2',
-          num: '単語 2',
+          num: '復習・単語 2',
           title: '学校・人＋手書きメモ（8〜12）',
           desc: '老师・学生〜高中生＆軽声・üルール',
           btnClass: 'btn-blue',
           icon: '🏫'
+        },
+        {
+          id: 'unit3',
+          num: '復習・建物編',
+          title: '建物編マスター（6語）',
+          desc: '车站・机场・银行・医院・邮局・饭店',
+          btnClass: 'btn-red',
+          icon: '🏢'
+        },
+        {
+          id: 'listening',
+          num: '追加トレ',
+          title: 'リスニング特訓（全単語）',
+          desc: '中国語ネイティブ音声だけで当てる',
+          btnClass: 'btn-purple',
+          icon: '🎧'
         }
       ];
 
-      const thursdayDoneCount = ['unit4', 'unit1', 'unit2', 'all'].filter(id => completed.has(id)).length;
+      const thursdayDoneCount = ['unit4_build', 'unit4_mcq', 'all'].filter(id => completed.has(id)).length;
 
       return `
         ${renderTopStatsBar()}
         <main class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 space-y-5">
-          <!-- Next Thursday Quiz Hero Card (Unmistakable for Classmates!) -->
+          <!-- Next Thursday Quiz Hero Card -->
           <div class="rounded-3xl bg-gradient-to-br from-[#58CC02] to-[#46A302] p-5 text-white shadow-md relative overflow-hidden">
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -1016,8 +1038,8 @@
                 </div>
                 <h1 class="text-xl font-black leading-snug">まずはここをやればOK！</h1>
                 <p class="text-xs font-bold text-white/95 mt-1 leading-relaxed">
-                  国・学校12単語 ＋ p.13文法（疑問文①・否定・人称代詞・板書）<br>
-                  <span class="text-amber-200">※ 建物編・疑問文(3)「呢」は範囲外に分離済</span>
+                  p.13 语法＆板書（疑問文①・否定・人称代詞・名前・客气/慢走）<br>
+                  <span class="text-amber-200">※ 国・学校・建物・疑問文(3)「呢」は範囲外に分離済</span>
                 </p>
               </div>
               <div class="animate-float shrink-0">${mascotSVG('excited', 58)}</div>
@@ -1025,15 +1047,15 @@
 
             <div class="mt-4 flex items-center gap-2">
               <button data-start-lesson="all" class="btn-3d btn-gold flex-1 py-3 px-4 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
-                <span>🏆</span> 木曜小テスト 本番模擬（12問）
+                <span>🏆</span> 木曜小テスト 本番模擬（全11問）
               </button>
             </div>
             <div class="mt-2.5 flex items-center justify-between text-[11px] font-extrabold text-white/90">
               <span>木曜範囲クリア進捗</span>
-              <span>${thursdayDoneCount} / 4 クリア</span>
+              <span>${thursdayDoneCount} / 3 クリア</span>
             </div>
             <div class="mt-1 h-2 bg-black/20 rounded-full overflow-hidden">
-              <div class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: ${Math.max(8, Math.round((thursdayDoneCount / 4) * 100))}%"></div>
+              <div class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: ${Math.max(8, Math.round((thursdayDoneCount / 3) * 100))}%"></div>
             </div>
           </div>
 
@@ -1044,7 +1066,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-[#58CC02] inline-block"></span>
                 木曜小テスト パート別対策
               </h2>
-              <span class="text-[11px] font-bold text-slate-400">上から順に攻略</span>
+              <span class="text-[11px] font-bold text-slate-400">この2つでOK</span>
             </div>
 
             <div class="space-y-3">
@@ -1058,7 +1080,7 @@
                     </div>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-black tracking-wider px-2 py-0.5 rounded-md ${l.id === 'unit4' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${l.num}</span>
+                        <span class="text-[10px] font-black tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700">${l.num}</span>
                         ${isDone ? '<span class="text-[10px] font-black text-emerald-600">クリア済</span>' : ''}
                       </div>
                       <div class="text-[15px] font-black text-slate-800 mt-0.5 truncate">${l.title}</div>
@@ -1071,35 +1093,6 @@
             </div>
           </section>
 
-          <!-- Out of Thursday Scope / Extra Practice Section -->
-          <section class="space-y-2.5">
-            <div class="px-1 flex items-center justify-between">
-              <h2 class="text-sm font-black text-slate-500">📚 木曜テスト範囲外（復習・追加トレ）</h2>
-            </div>
-            <button data-start-lesson="unit3" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-3xl bg-white border-2 ${completed.has('unit3') ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
-              <div class="btn-3d btn-red w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 relative">
-                🏢
-                ${completed.has('unit3') ? '<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="text-[15px] font-black text-slate-800 truncate">建物編マスター（6語）</div>
-                <div class="text-xs font-medium text-slate-500 truncate">车站・机场・银行・医院・邮局・饭店</div>
-              </div>
-              <span class="text-slate-300 font-black text-lg pr-1">›</span>
-            </button>
-            <button data-start-lesson="listening" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-3xl bg-white border-2 ${completed.has('listening') ? 'border-purple-300 bg-purple-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
-              <div class="btn-3d btn-purple w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 relative">
-                🎧
-                ${completed.has('listening') ? '<span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="text-[15px] font-black text-slate-800 truncate">リスニング特訓（全単語）</div>
-                <div class="text-xs font-medium text-slate-500 truncate">中国語ネイティブ音声だけで当てる</div>
-              </div>
-              <span class="text-slate-300 font-black text-lg pr-1">›</span>
-            </button>
-          </section>
-
           <!-- Quick Cheat Sheet for Thursday -->
           <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4">
             <div class="flex items-center gap-2 text-amber-800 font-black text-sm mb-1.5">
@@ -1109,9 +1102,35 @@
               <li>・疑問文(1)：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">你是日本人吗？</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">你是哪国人？</span>（哪には吗不要！）</li>
               <li>・否定＆声調：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">我不是(bú shì)中国人。</span>（4声の前で不は2声）</li>
               <li>・人称代詞：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">咱们＝聞き手含む</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">您们✕</span></li>
-              <li>・メモ：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">j,q,x+u→ü</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">客气＝遠慮する</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">慢走＝お気をつけて</span></li>
+              <li>・メモ：<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">客气＝遠慮する</span> / <span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">慢走＝お気をつけて</span></li>
             </ul>
           </div>
+
+          <!-- Out of Thursday Scope / Past & Extra Practice Section -->
+          <section class="space-y-2.5 pt-1">
+            <div class="px-1 flex items-center justify-between">
+              <h2 class="text-sm font-black text-slate-500">📚 木曜テスト範囲外（過去の単語・復習用）</h2>
+            </div>
+            <div class="space-y-2.5">
+              ${extraLessons.map(l => {
+                const isDone = completed.has(l.id);
+                return `
+                  <button data-start-lesson="${l.id}" class="w-full text-left flex items-center gap-3.5 p-3 rounded-3xl bg-slate-50/80 border-2 ${isDone ? 'border-emerald-200' : 'border-slate-200'} shadow-[0_3px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
+                    <div class="btn-3d ${l.btnClass} w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 relative">
+                      ${l.icon}
+                      ${isDone ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-amber-400 border-2 border-white text-white text-[10px] font-black flex items-center justify-center">✓</span>' : ''}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="text-[10px] font-black tracking-wider px-2 py-0.5 rounded-md bg-slate-200/80 text-slate-500">${l.num}</span>
+                      <div class="text-sm font-black text-slate-700 mt-0.5 truncate">${l.title}</div>
+                      <div class="text-xs font-medium text-slate-400 truncate">${l.desc}</div>
+                    </div>
+                    <span class="text-slate-300 font-black text-lg pr-1">›</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
         </main>
         ${renderBottomNav()}
       `;
