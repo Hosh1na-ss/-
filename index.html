@@ -220,7 +220,13 @@
       { id: 9, hanzi: '学生', pinyin: 'xué sheng', meaning: '学生', group: 'school', note: 'sheng は軽声（声調記号なし）。また x + u なので u は「ü」の発音！' },
       { id: 10, hanzi: '留学生', pinyin: 'liú xué shēng', meaning: '留学生', group: 'school', note: '【手書きメモ】普通語では shēng が軽声（sheng）になることもある。x + u は「ü」の発音。' },
       { id: 11, hanzi: '大学生', pinyin: 'dà xué shēng', meaning: '大学生', group: 'school', note: '【手書きメモ】普通語では shēng が軽声（sheng）になることもある。x + u は「ü」の発音。' },
-      { id: 12, hanzi: '高中生', pinyin: 'gāo zhōng shēng', meaning: '高校生', group: 'school', note: 'gāo（1声）＋zhōng（1声）＋shēng（1声）で全部1声！' }
+      { id: 12, hanzi: '高中生', pinyin: 'gāo zhōng shēng', meaning: '高校生', group: 'school', note: 'gāo（1声）＋zhōng（1声）＋shēng（1声）で全部1声！' },
+      { id: 13, hanzi: '车站', pinyin: 'chēzhàn', meaning: '駅・バス停', group: 'building', note: '【建物編】chē（1声）＋zhàn（4声）。電車の駅もバス停も「车站」で表します。' },
+      { id: 14, hanzi: '机场', pinyin: 'jīchǎng', meaning: '空港', group: 'building', note: '【建物編】jī（1声）＋chǎng（3声）。「首都机场」など空港のこと。簡体字の「机」「场」に注意。' },
+      { id: 15, hanzi: '银行', pinyin: 'yínháng', meaning: '銀行', group: 'building', note: '【建物編】yín（2声）＋háng（2声）で両方2声！「行」は xíng ではなく háng と読むのがひっかけポイント。' },
+      { id: 16, hanzi: '医院', pinyin: 'yīyuàn', meaning: '病院', group: 'building', note: '【建物編】yī（1声）＋yuàn（4声）。日本語の「医院」より広く総合病院も含みます。' },
+      { id: 17, hanzi: '邮局', pinyin: 'yóujú', meaning: '郵便局', group: 'building', note: '【建物編】yóu（2声）＋jú（2声）で両方2声！j + u なので jú の u は「ü」の発音！' },
+      { id: 18, hanzi: '饭店', pinyin: 'fàndiàn', meaning: 'ホテル（レストラン）', group: 'building', note: '【建物編・手書きメモ】fàn（4声）＋diàn（4声）。中国語では「ホテル（レストラン）」の意味！日本の「飯店（中華料理屋）」と意味がズレるので要注意。' }
     ];
 
     // Special Quiz Questions directly from the Handwritten Notes on the Printout
@@ -272,6 +278,38 @@
         ],
         explanation: 'Dé guó rén（ドイツ人）と Hán guó rén（韓国人）はすべて2声！一方、高中生（gāo zhōng shēng）はすべて1声です。',
         speakText: '德国人'
+      },
+      {
+        id: 'memo-fandian',
+        type: 'memo',
+        badge: '建物編メモ特訓',
+        prompt: '建物編の手書きメモより！中国語の「饭店（fàndiàn）」の主な意味として正しいのは？',
+        highlight: '饭店 fàndiàn',
+        answer: 'ホテル（レストラン）',
+        options: [
+          'ホテル（レストラン）',
+          'コンビニエンスストア',
+          'スーパーマーケット',
+          'デパート（百貨店）'
+        ],
+        explanation: '手書きメモ「ホテル（レストラン）」の通り！中国では「前门饭店」のようにホテルや大きめのレストランを指します。',
+        speakText: '饭店'
+      },
+      {
+        id: 'memo-youju',
+        type: 'memo',
+        badge: '建物編×発音ルール',
+        prompt: '建物編の「邮局（yóujú）」の「jú」について、前回の手書きメモ（j, q, x + u）を当てはめると正しいのは？',
+        highlight: '邮局 yóujú',
+        answer: 'u は点が省略されているが「ü」と発音する',
+        options: [
+          'u は点が省略されているが「ü」と発音する',
+          'u はそのまま日本語の「ウ」と発音する',
+          'jú は必ず軽声（声調なし）で読む',
+          'y と u なので発音しない'
+        ],
+        explanation: 'j, q, x の後ろの u は「ü」の発音！さらに 邮局（yóujú）も 银行（yínháng）も「2声＋2声」のペアです。',
+        speakText: '邮局'
       }
     ];
 
@@ -315,6 +353,7 @@
       vocab: DEFAULT_VOCAB.slice(),
       redSheetPinyin: false,
       redSheetMeaning: false,
+      vocabFilter: 'all', // 'all' | 'basic' | 'building'
       quiz: null, // active quiz session object
       lastResult: null
     };
@@ -606,11 +645,19 @@
         // Include handwritten memo questions
         queue.push({ ...MEMO_QUESTIONS[0], options: shuffle(MEMO_QUESTIONS[0].options) });
         queue.push({ ...MEMO_QUESTIONS[1], options: shuffle(MEMO_QUESTIONS[1].options) });
+      } else if (lessonId === 'unit3') {
+        title = 'レッスン3：建物編（6語）';
+        const items = state.vocab.filter(v => v.group === 'building');
+        const pool = items.length >= 4 ? items : state.vocab.slice(-6);
+        const modes = ['hanzi-to-jp', 'jp-to-pinyin', 'listening', 'jp-to-hanzi', 'jp-to-pinyin', 'hanzi-to-jp'];
+        queue = shuffle(pool).map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
+        const buildingMemos = MEMO_QUESTIONS.filter(m => m.id === 'memo-fandian' || m.id === 'memo-youju');
+        buildingMemos.forEach(m => queue.push({ ...m, options: shuffle(m.options) }));
       } else if (lessonId === 'listening') {
         title = 'リスニング特訓（全範囲）';
         queue = shuffle(state.vocab).slice(0, 8).map(item => buildQuestion(item, 'listening'));
       } else {
-        title = '総合小テスト（全12問＋メモ）';
+        title = '総合小テスト（全範囲＋建物編）';
         const picked = shuffle(state.vocab).slice(0, 8);
         const modes = ['jp-to-pinyin', 'hanzi-to-jp', 'listening', 'jp-to-hanzi'];
         queue = picked.map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
@@ -779,19 +826,28 @@
           icon: '🏫'
         },
         {
-          id: 'listening',
+          id: 'unit3',
           num: 'STEP 3',
+          title: '建物編マスター（6語）',
+          desc: '车站・机场・银行・医院・邮局・饭店',
+          btnClass: 'btn-red',
+          offset: 'self-start',
+          icon: '🏢'
+        },
+        {
+          id: 'listening',
+          num: 'STEP 4',
           title: 'リスニング特訓',
           desc: '中国語ネイティブ音声だけで当てる',
           btnClass: 'btn-purple',
-          offset: 'self-start',
+          offset: 'self-end',
           icon: '🎧'
         },
         {
           id: 'all',
           num: 'FINAL',
           title: '総合小テスト（全範囲ランダム）',
-          desc: '全12単語＋手書きメモから10問出題',
+          desc: '国・学校・建物編＋メモから10問出題',
           btnClass: 'btn-gold',
           offset: 'self-center',
           icon: '🏆'
@@ -807,7 +863,7 @@
               <div>
                 <div class="inline-block bg-white/20 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">今回の小テスト範囲</div>
                 <h1 class="text-xl font-black leading-snug">第1回 単語テスト攻略</h1>
-                <p class="text-xs font-bold text-white/90 mt-1">全${state.vocab.length}単語 ＋ プリント手書きメモ対応</p>
+                <p class="text-xs font-bold text-white/90 mt-1">全${state.vocab.length}単語（国・学校・建物編）＋手書きメモ対応</p>
               </div>
               <div class="animate-float">${mascotSVG('excited', 64)}</div>
             </div>
@@ -847,6 +903,7 @@
             <ul class="text-xs font-bold text-amber-900/80 space-y-1.5 leading-relaxed">
               <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">j, q, x + u → "ü"</span>（学生 xué の u は ü の音！）</li>
               <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">留学生・大学生の shēng</span> は普通語では軽声になることも</li>
+              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">饭店 fàndiàn</span> ＝ ホテル（レストラン）</li>
             </ul>
           </div>
         </main>
@@ -856,11 +913,16 @@
 
     function renderVocabView() {
       const mastered = new Set(state.progress.masteredIds || []);
+      const filteredVocab = state.vocab.filter(v => {
+        if (state.vocabFilter === 'building') return v.group === 'building';
+        if (state.vocabFilter === 'basic') return v.group !== 'building';
+        return true;
+      });
       return `
         ${renderTopStatsBar()}
         <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-lg font-black text-slate-800">単語帳（${state.vocab.length}語）</h2>
+            <h2 class="text-lg font-black text-slate-800">単語帳（${filteredVocab.length}語）</h2>
             <div class="flex gap-1.5">
               <button id="toggle-red-pinyin" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.redSheetPinyin ? 'bg-rose-500 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">
                 ピンイン隠し
@@ -870,10 +932,15 @@
               </button>
             </div>
           </div>
+          <div class="flex gap-1.5">
+            <button data-vfilter="all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.vocabFilter === 'all' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200'}">すべて</button>
+            <button data-vfilter="basic" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.vocabFilter === 'basic' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200'}">国・学校</button>
+            <button data-vfilter="building" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.vocabFilter === 'building' ? 'bg-rose-500 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">🏢 建物編</button>
+          </div>
           <p class="text-xs text-slate-500 font-medium">🔊 ボタンをタップすると中国語の発音が流れます。</p>
 
           <div class="space-y-2.5">
-            ${state.vocab.map((item, i) => {
+            ${filteredVocab.map((item, i) => {
               const isMastered = mastered.has(item.id);
               return `
                 <div class="rounded-2xl bg-white border-2 ${isMastered ? 'border-emerald-200' : 'border-slate-200'} p-3.5 shadow-[0_2px_0_#E5E5E5]">
@@ -972,7 +1039,7 @@
           <div class="rounded-2xl bg-white border-2 border-slate-200 p-4 flex items-center justify-between">
             <div>
               <div class="text-sm font-black text-slate-800">学習記録と単語を初期化</div>
-              <div class="text-xs text-slate-500">初期の12単語に戻します</div>
+              <div class="text-xs text-slate-500">初期の18単語（建物編含む）に戻します</div>
             </div>
             <button id="reset-all-btn" class="px-3 py-1.5 rounded-xl border-2 border-rose-200 text-rose-500 text-xs font-black hover:bg-rose-50">リセット</button>
           </div>
@@ -1181,6 +1248,15 @@
       document.querySelectorAll('[data-start-lesson]').forEach(btn => {
         btn.addEventListener('click', () => {
           startLesson(btn.getAttribute('data-start-lesson'));
+        });
+      });
+
+      // Vocab: Category filter
+      document.querySelectorAll('[data-vfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSFX('tap');
+          state.vocabFilter = btn.getAttribute('data-vfilter');
+          render();
         });
       });
 
