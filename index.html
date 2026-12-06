@@ -313,6 +313,130 @@
       }
     ];
 
+    // Grammar & Interrogative Sentence Builder Questions (from Whiteboard + Printout)
+    const GRAMMAR_QUESTIONS = [
+      {
+        id: 'gr-build-1',
+        type: 'builder',
+        badge: '疑問文を作る（吗）',
+        prompt: '「あなたは日本人ですか？」を中国語に並べ替えよう！',
+        subHint: '板書：A 是 B 吗？（SVO＋吗）',
+        tiles: ['你', '是', '日本人', '吗？', '不是', '呢？'],
+        answerSeq: ['你', '是', '日本人', '吗？'],
+        answer: '你是日本人吗？',
+        explanation: 'Nǐ shì Rìběn rén ma?（あなたは日本人ですか？）\n肯定文「A 是 B」の末尾に「吗？」を付けるだけで疑問文になります！',
+        speakText: '你是日本人吗？'
+      },
+      {
+        id: 'gr-build-2',
+        type: 'builder',
+        badge: '疑問文を作る（名前）',
+        prompt: '「あなたの名前は何ですか？」を中国語に並べ替えよう！',
+        subHint: 'ひっかけ注意：疑問詞「什么」があるときは…？',
+        tiles: ['你', '叫', '什么', '名字？', '吗？', '是'],
+        answerSeq: ['你', '叫', '什么', '名字？'],
+        answer: '你叫什么名字？',
+        explanation: 'Nǐ jiào shénme míngzi?\n「什么（何）」のような疑問詞が入る文には、文末に「吗」を付けません！',
+        speakText: '你叫什么名字？'
+      },
+      {
+        id: 'gr-build-3',
+        type: 'builder',
+        badge: '疑問文を作る（呢）',
+        prompt: '「あなたのパスポートはどこですか？（パスポートは？）」を作ろう！',
+        subHint: 'プリント：疑問文(3)「〜呢？」',
+        tiles: ['你的', '护照', '呢？', '吗？', '是'],
+        answerSeq: ['你的', '护照', '呢？'],
+        answer: '你的护照呢？',
+        explanation: 'Nǐ de hùzhào ne?（あなたのパスポートは？）\n名詞＋「呢？」で「〜はどこ？／〜は？」と尋ねる省略疑問文になります。',
+        speakText: '你的护照呢？'
+      },
+      {
+        id: 'gr-build-4',
+        type: 'builder',
+        badge: '疑問文を作る（呢）',
+        prompt: '「私は王麗といいます。あなたは？」を並べ替えよう！',
+        subHint: 'プリント：我叫王丽。〜',
+        tiles: ['我', '叫', '王丽。', '你', '呢？', '吗？'],
+        answerSeq: ['我', '叫', '王丽。', '你', '呢？'],
+        answer: '我叫王丽。你呢？',
+        explanation: 'Wǒ jiào Wáng Lì. Nǐ ne?\n前の話題を受けて「あなたは？」と聞き返すときは「你呢？」を使います。',
+        speakText: '我叫王丽。你呢？'
+      },
+      {
+        id: 'gr-build-5',
+        type: 'builder',
+        badge: '丁寧な疑問文（名前）',
+        prompt: '「お名前（ご名字）は何とおっしゃいますか？」を丁寧に聞こう！',
+        subHint: 'プリント：目上の人への聞き方',
+        tiles: ['您', '贵姓？', '你', '吗？', '什么'],
+        answerSeq: ['您', '贵姓？'],
+        answer: '您贵姓？',
+        explanation: 'Nín guìxìng?（ご名字は？）\n丁寧な「您」＋「贵姓？」で聞きます。答え方は「我姓森，叫森理香。」のようにまず名字から！',
+        speakText: '您贵姓？'
+      },
+      {
+        id: 'gr-build-6',
+        type: 'builder',
+        badge: '否定文を作る（不是）',
+        prompt: '「私は日本人ではありません。」を中国語に並べ替えよう！',
+        subHint: '板書：A 不是 B.（不の声調にも注意！）',
+        tiles: ['我', '不是', '日本人。', '是', '吗？'],
+        answerSeq: ['我', '不是', '日本人。'],
+        answer: '我不是日本人。',
+        explanation: 'Wǒ bú shì Rìběn rén.\n「是（shì）」は4声なので、前の「不」は2声の「bú」に変化します！',
+        speakText: '我不是日本人。'
+      },
+      {
+        id: 'gr-mcq-bu',
+        type: 'memo',
+        badge: '板書・不の声調変化',
+        prompt: '板書の超重要ルール！「不」が 2声（bú）に変化する組み合わせはどれ？',
+        highlight: '不（本来4声 bù）→ bú に変化',
+        answer: '不是（bú shì）・不谢（bú xiè）',
+        options: [
+          '不是（bú shì）・不谢（bú xiè）',
+          '不吃（bù chī）・不喝（bù hē）',
+          '後ろが1声・2声・3声のとき',
+          '「不」はどんな時も4声のまま'
+        ],
+        explanation: '「不」は本来4声（bù）ですが、後ろに4声が来るときだけ2声（bú）に変化します！例：不是(bú shì)、不谢(bú xiè)。後ろが1〜3声の「不吃(bù chī)」は4声のまま！',
+        speakText: '不是，不谢'
+      },
+      {
+        id: 'gr-mcq-nin',
+        type: 'memo',
+        badge: '板書・人称代名詞の罠',
+        prompt: '板書で先生が大きく「✕」をつけていた、原則使わない複数形はどれ？',
+        highlight: '我→我们 / 你→你们 / 他→他们',
+        answer: '您们（您の複数形）',
+        options: [
+          '您们（您の複数形）',
+          '咱们（zánmen：私たち）',
+          '同学们（tóngxué men）',
+          '她们（tāmen：彼女たち）'
+        ],
+        explanation: '敬称の「您（nín）」には原則「们」を付けて「您们」にしません！一方、咱们（聞き手も含む私たち）や同学们（〜たち）はよく使います。',
+        speakText: '同学们'
+      },
+      {
+        id: 'gr-mcq-ans',
+        type: 'memo',
+        badge: '板書・疑問文の答え方',
+        prompt: '「你是日本人吗？」と聞かれたとき、板書にある一番シンプルな「はい／いいえ」の答え方は？',
+        highlight: '你是日本人吗？ → ？',
+        answer: '是。（shì.）／ 不是。（bú shì.）',
+        options: [
+          '是。（shì.）／ 不是。（bú shì.）',
+          '吗。（ma.）／ 不吗。（bù ma.）',
+          '呢。（ne.）／ 不呢。（bù ne.）',
+          '叫。（jiào.）／ 不叫。（bú jiào.）'
+        ],
+        explanation: '「是」を使った疑問文（A是B吗？）には、動詞の「是。」（はい）／「不是。」（いいえ）で答えます！',
+        speakText: '不是'
+      }
+    ];
+
     // =========================================================================
     // 2. State Management & Safe Storage
     // =========================================================================
@@ -653,6 +777,14 @@
         queue = shuffle(pool).map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
         const buildingMemos = MEMO_QUESTIONS.filter(m => m.id === 'memo-fandian' || m.id === 'memo-youju');
         buildingMemos.forEach(m => queue.push({ ...m, options: shuffle(m.options) }));
+      } else if (lessonId === 'unit4') {
+        title = 'レッスン4：疑問文・文法特訓';
+        queue = shuffle(GRAMMAR_QUESTIONS).map(q => {
+          if (q.type === 'builder') {
+            return { ...q, tiles: shuffle(q.tiles) };
+          }
+          return { ...q, options: shuffle(q.options) };
+        });
       } else if (lessonId === 'listening') {
         title = 'リスニング特訓（全範囲）';
         queue = shuffle(state.vocab).slice(0, 8).map(item => buildQuestion(item, 'listening'));
@@ -676,6 +808,7 @@
         combo: 0,
         maxCombo: 0,
         selectedOption: null,
+        builderSelected: [], // array of tile indices from q.tiles
         checked: false,
         isCorrect: false,
         missedItems: [],
@@ -835,12 +968,21 @@
           icon: '🏢'
         },
         {
-          id: 'listening',
+          id: 'unit4',
           num: 'STEP 4',
+          title: '疑問文・文法特訓（並べ替え）',
+          desc: '吗・呢・什么・不是・不の声調変化',
+          btnClass: 'btn-green',
+          offset: 'self-end',
+          icon: '🧩'
+        },
+        {
+          id: 'listening',
+          num: 'STEP 5',
           title: 'リスニング特訓',
           desc: '中国語ネイティブ音声だけで当てる',
           btnClass: 'btn-purple',
-          offset: 'self-end',
+          offset: 'self-start',
           icon: '🎧'
         },
         {
@@ -863,7 +1005,7 @@
               <div>
                 <div class="inline-block bg-white/20 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">今回の小テスト範囲</div>
                 <h1 class="text-xl font-black leading-snug">第1回 単語テスト攻略</h1>
-                <p class="text-xs font-bold text-white/90 mt-1">全${state.vocab.length}単語（国・学校・建物編）＋手書きメモ対応</p>
+                <p class="text-xs font-bold text-white/90 mt-1">単語${state.vocab.length}語＋建物編＋疑問文並べ替え対応</p>
               </div>
               <div class="animate-float">${mascotSVG('excited', 64)}</div>
             </div>
@@ -979,6 +1121,17 @@
               <div><span class="font-black text-amber-700">1. j, q, x + u → "ü"</span><br>ピンインでは点が省略されますが、発音は「ü」です（例：学生 xué sheng）。</div>
               <div><span class="font-black text-amber-700">2. 普通語＝軽声</span><br>留学生（liú xué shēng）・大学生（dà xué shēng）の末尾 shēng は軽声で読まれることもあります。</div>
               <div><span class="font-black text-amber-700">3. 追加メモ：中学生</span><br>プリント下部メモ「zhōng sheng」（※一般的には 初中生 chū zhōng shēng / 中学生 zhōng xué shēng）。</div>
+            </div>
+          </div>
+
+          <!-- Whiteboard Grammar & Interrogative Summary -->
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-2">
+            <div class="text-sm font-black text-sky-900">🧩 板書まとめ：疑問文・否定文の作り方</div>
+            <div class="bg-white rounded-xl p-3 border border-sky-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+              <div><span class="font-black text-sky-700">① 是述語文（肯定・否定・疑問）</span><br>肯定：A 是 B.（我是日本人。）<br>否定：A 不是 B.（我不是日本人。）<br>疑問：A 是 B 吗？（你是日本人吗？）→ 答え：是。/ 不是。</div>
+              <div><span class="font-black text-sky-700">② 「不」の声調変化</span><br>後ろが 1・2・3声 → <b>bù</b>（変化なし：不吃 bù chī）<br>後ろが 4声 → <b>bú</b>（2声に変化：不是 bú shì / 不谢 bú xiè）</div>
+              <div><span class="font-black text-sky-700">③ 名前の聞き方・呢の疑問文</span><br>・您贵姓？（丁寧）→ 我姓森，叫森理香。<br>・你叫什么名字？（※疑問詞があるので「吗」は付けない！）<br>・我叫王丽。你呢？（あなたは？）/ 你的护照呢？（パスポートは？）</div>
+              <div><span class="font-black text-sky-700">④ 人称代名詞の注意点</span><br>我→我们(咱们) / 你→你们 / 他・她→他们・她们 / 同学们<br>※ <b>「您们」は原則使わない（板書✕）</b></div>
             </div>
           </div>
         </main>
@@ -1097,6 +1250,21 @@
                   ${q.hintRevealed ? `ヒント：${escapeHtml(q.pinyin)}` : '音が出ない / ピンインヒントを見る'}
                 </button>
               </div>
+            ` : q.type === 'builder' ? `
+              <div class="space-y-3">
+                ${q.subHint ? `<div class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">💡 ${escapeHtml(q.subHint)}</div>` : ''}
+                <!-- Answer Sentence Tray -->
+                <div class="min-h-[76px] rounded-2xl bg-slate-50 border-2 border-dashed ${qz.checked ? (qz.isCorrect ? 'border-emerald-400 bg-emerald-50/50' : 'border-rose-400 bg-rose-50/50') : 'border-slate-300'} p-3 flex flex-wrap gap-2 items-center content-start">
+                  ${qz.builderSelected.length === 0
+                    ? '<span class="text-xs font-bold text-slate-400 px-1 py-2">下の単語ブロックをタップして中国語の文を作ろう</span>'
+                    : qz.builderSelected.map((tileIdx, pos) => `
+                        <button data-remove-pos="${pos}" ${qz.checked ? 'disabled' : ''} class="option-card selected px-3.5 py-2 rounded-xl text-base font-black animate-pop">
+                          ${escapeHtml(q.tiles[tileIdx])}
+                        </button>
+                      `).join('')
+                  }
+                </div>
+              </div>
             ` : q.type === 'memo' ? `
               <div class="rounded-3xl bg-amber-50 border-2 border-amber-200 p-5 text-center">
                 <div class="text-xl font-black text-amber-900 tracking-wide">${escapeHtml(q.highlight)}</div>
@@ -1115,31 +1283,51 @@
             `}
           </div>
 
-          <!-- Options List -->
-          <div class="space-y-2.5 mt-auto pb-4">
-            ${q.options.map((opt, idx) => {
-              let cls = 'option-card';
-              if (qz.checked) {
-                if (opt === q.answer) cls += ' correct';
-                else if (opt === qz.selectedOption) cls += ' wrong animate-shake';
-                else cls += ' opacity-55';
-              } else if (opt === qz.selectedOption) {
-                cls += ' selected';
-              }
-              return `
-                <button data-option-idx="${idx}" ${qz.checked ? 'disabled' : ''} class="${cls} w-full px-4 py-3.5 rounded-2xl text-left flex items-center gap-3">
-                  <span class="w-7 h-7 rounded-lg border-2 border-current/25 flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span>
-                  <span class="text-base font-extrabold leading-snug">${escapeHtml(opt)}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
+          <!-- Options or Word-Tile Bank -->
+          ${q.type === 'builder' ? `
+            <div class="mt-auto pb-4">
+              <div class="flex flex-wrap gap-2.5 justify-center">
+                ${q.tiles.map((tile, idx) => {
+                  const used = qz.builderSelected.includes(idx);
+                  return `
+                    <button data-tile-idx="${idx}" ${used || qz.checked ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl text-base font-black transition-all ${used ? 'bg-slate-200 text-transparent border-2 border-slate-200 shadow-none cursor-default' : 'option-card text-slate-800'}">
+                      ${escapeHtml(tile)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${qz.builderSelected.length > 0 && !qz.checked ? `
+                <div class="text-center mt-3">
+                  <button id="builder-clear-btn" class="text-xs font-extrabold text-slate-400 hover:text-slate-600 underline">やり直す</button>
+                </div>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="space-y-2.5 mt-auto pb-4">
+              ${q.options.map((opt, idx) => {
+                let cls = 'option-card';
+                if (qz.checked) {
+                  if (opt === q.answer) cls += ' correct';
+                  else if (opt === qz.selectedOption) cls += ' wrong animate-shake';
+                  else cls += ' opacity-55';
+                } else if (opt === qz.selectedOption) {
+                  cls += ' selected';
+                }
+                return `
+                  <button data-option-idx="${idx}" ${qz.checked ? 'disabled' : ''} class="${cls} w-full px-4 py-3.5 rounded-2xl text-left flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg border-2 border-current/25 flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span>
+                    <span class="text-base font-extrabold leading-snug">${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
         </main>
 
         <!-- Bottom Action / Feedback Sheet -->
         ${!qz.checked ? `
           <div class="p-4 bg-white border-t-2 border-slate-100 safe-bottom">
-            <button id="quiz-check-btn" ${qz.selectedOption === null ? 'disabled' : ''} class="btn-3d btn-green w-full py-3.5 rounded-2xl text-base font-black tracking-wide">
+            <button id="quiz-check-btn" ${(q.type === 'builder' ? qz.builderSelected.length === 0 : qz.selectedOption === null) ? 'disabled' : ''} class="btn-3d btn-green w-full py-3.5 rounded-2xl text-base font-black tracking-wide">
               答え合わせ
             </button>
           </div>
@@ -1409,6 +1597,38 @@
           });
         }
 
+        document.querySelectorAll('[data-tile-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (qz.checked) return;
+            const idx = Number(btn.getAttribute('data-tile-idx'));
+            if (!qz.builderSelected.includes(idx)) {
+              playSFX('tap');
+              qz.builderSelected.push(idx);
+              render();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-remove-pos]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (qz.checked) return;
+            playSFX('tap');
+            const pos = Number(btn.getAttribute('data-remove-pos'));
+            qz.builderSelected.splice(pos, 1);
+            render();
+          });
+        });
+
+        const builderClearBtn = document.getElementById('builder-clear-btn');
+        if (builderClearBtn) {
+          builderClearBtn.addEventListener('click', () => {
+            if (qz.checked) return;
+            playSFX('tap');
+            qz.builderSelected = [];
+            render();
+          });
+        }
+
         document.querySelectorAll('[data-option-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
             if (qz.checked) return;
@@ -1465,11 +1685,18 @@
     function handleCheckAnswer() {
       const qz = state.quiz;
       const q = qz.queue[0];
-      if (!q || qz.selectedOption === null || qz.checked) return;
+      if (!q || qz.checked) return;
+      if (q.type === 'builder' ? qz.builderSelected.length === 0 : qz.selectedOption === null) return;
 
       qz.checked = true;
       qz.totalAttempts += 1;
-      const correct = qz.selectedOption === q.answer;
+      let correct = false;
+      if (q.type === 'builder') {
+        const userSentence = qz.builderSelected.map(i => q.tiles[i]).join('');
+        correct = userSentence === q.answer;
+      } else {
+        correct = qz.selectedOption === q.answer;
+      }
       qz.isCorrect = correct;
 
       if (correct) {
@@ -1505,12 +1732,14 @@
         qz.retriedCount += 1;
         qz.queue.push({
           ...finishedQ,
-          options: shuffle(finishedQ.options),
+          options: finishedQ.options ? shuffle(finishedQ.options) : undefined,
+          tiles: finishedQ.tiles ? shuffle(finishedQ.tiles) : undefined,
           hintRevealed: false
         });
       }
 
       qz.selectedOption = null;
+      qz.builderSelected = [];
       qz.checked = false;
       qz.isCorrect = false;
 
@@ -1578,15 +1807,16 @@
       if (state.tab !== 'quiz' || !state.quiz || !state.quiz.queue[0]) return;
       const qz = state.quiz;
       const q = qz.queue[0];
-      if (!qz.checked && ['1', '2', '3', '4'].includes(e.key)) {
+      if (!qz.checked && q.type !== 'builder' && ['1', '2', '3', '4'].includes(e.key)) {
         const idx = Number(e.key) - 1;
-        if (q.options[idx] !== undefined) {
+        if (q.options && q.options[idx] !== undefined) {
           playSFX('tap');
           qz.selectedOption = q.options[idx];
           render();
         }
       } else if (e.key === 'Enter') {
-        if (!qz.checked && qz.selectedOption !== null) handleCheckAnswer();
+        const ready = q.type === 'builder' ? qz.builderSelected.length > 0 : qz.selectedOption !== null;
+        if (!qz.checked && ready) handleCheckAnswer();
         else if (qz.checked) handleNextQuestion();
       }
     });
