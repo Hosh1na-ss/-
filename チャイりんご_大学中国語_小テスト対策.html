@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="チャイりんご">
+  <title>チャイりんご｜大学中国語 小テスト対策</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap');
+
+    :root {
+      --duo-green: #58CC02;
+      --duo-green-dark: #46A302;
+      --duo-green-bg: #D7FFB8;
+      --duo-blue: #1CB0F6;
+      --duo-blue-dark: #1899D6;
+      --duo-blue-bg: #DDF4FF;
+      --duo-red: #FF4B4B;
+      --duo-red-dark: #EA2B2B;
+      --duo-red-bg: #FFDFE0;
+      --duo-gold: #FFC800;
+      --duo-gold-dark: #E5A400;
+      --duo-purple: #CE82FF;
+      --duo-purple-dark: #A55EEA;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F7F9FA;
+      color: #3C3C3C;
+      touch-action: manipulation;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Tactile 3D Duolingo-style Buttons */
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-green {
+      background-color: var(--duo-green);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--duo-green-dark);
+    }
+    .btn-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-green-dark);
+    }
+    .btn-green:disabled {
+      background-color: #E5E5E5;
+      color: #AFAFAF;
+      box-shadow: 0 4px 0 #CECECE;
+      cursor: not-allowed;
+    }
+
+    .btn-blue {
+      background-color: var(--duo-blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--duo-blue-dark);
+    }
+    .btn-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-blue-dark);
+    }
+
+    .btn-red {
+      background-color: var(--duo-red);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--duo-red-dark);
+    }
+    .btn-red:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-red-dark);
+    }
+
+    .btn-purple {
+      background-color: var(--duo-purple);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--duo-purple-dark);
+    }
+    .btn-purple:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-purple-dark);
+    }
+
+    .btn-gold {
+      background-color: var(--duo-gold);
+      color: #5E4000;
+      box-shadow: 0 4px 0 var(--duo-gold-dark);
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-gold-dark);
+    }
+
+    .option-card {
+      background: #FFFFFF;
+      border: 2px solid #E5E5E5;
+      box-shadow: 0 3px 0 #E5E5E5;
+      transition: all 0.1s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #E5E5E5;
+    }
+    .option-card.selected {
+      background: var(--duo-blue-bg);
+      border-color: var(--duo-blue);
+      box-shadow: 0 3px 0 var(--duo-blue);
+      color: #1899D6;
+    }
+    .option-card.correct {
+      background: var(--duo-green-bg);
+      border-color: var(--duo-green);
+      box-shadow: 0 3px 0 var(--duo-green);
+      color: #46A302;
+    }
+    .option-card.wrong {
+      background: var(--duo-red-bg);
+      border-color: var(--duo-red);
+      box-shadow: 0 3px 0 var(--duo-red);
+      color: #EA2B2B;
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes slideUp {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards; }
+    .animate-slide-up { animation: slideUp 0.22s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+    .animate-shake { animation: shake 0.35s ease; }
+    .animate-float { animation: float 2.6s ease-in-out infinite; }
+
+    /* Red-sheet blur toggle */
+    .red-sheet-hidden {
+      background-color: #FF4B4B !important;
+      color: transparent !important;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-inner" class="bg-slate-800 text-white text-sm font-bold px-4 py-2.5 rounded-2xl shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <!-- Exit Confirmation Modal -->
+  <div id="exit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center shadow-2xl animate-pop">
+      <div class="text-4xl mb-2">🍎</div>
+      <h3 class="text-lg font-black text-slate-800 mb-1">レッスンを中断する？</h3>
+      <p class="text-sm text-slate-500 mb-5">今の進み具合はリセットされます。</p>
+      <div class="flex flex-col gap-2.5">
+        <button id="modal-continue-btn" class="btn-3d btn-blue w-full py-3 rounded-2xl font-extrabold text-sm">続ける</button>
+        <button id="modal-quit-btn" class="w-full py-2.5 rounded-2xl font-extrabold text-sm text-rose-500 hover:bg-rose-50">ホームに戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Grounded Vocabulary Dataset from Attached University Printout + Notes
+    // =========================================================================
+    const DEFAULT_VOCAB = [
+      { id: 1, hanzi: '中国人', pinyin: 'Zhōng guó rén', meaning: '中国人', group: 'country', note: '国名＋人（rén）の基本形。Zhōngは1声、guó・rénは2声。' },
+      { id: 2, hanzi: '日本人', pinyin: 'Rì běn rén', meaning: '日本人', group: 'country', note: 'Rì（4声）＋běn（3声）＋rén（2声）。声調の並びを意識！' },
+      { id: 3, hanzi: '美国人', pinyin: 'Měi guó rén', meaning: 'アメリカ人', group: 'country', note: 'Měi（3声）のあとに2声 guó が続く。アメリカ＝美国。' },
+      { id: 4, hanzi: '法国人', pinyin: 'Fǎ guó rén', meaning: 'フランス人', group: 'country', note: 'Fǎ（3声）＋guó（2声）＋rén（2声）。フランス＝法国。' },
+      { id: 5, hanzi: '英国人', pinyin: 'Yīng guó rén', meaning: 'イギリス人', group: 'country', note: 'Yīng（1声）は高く平らに。イギリス＝英国。' },
+      { id: 6, hanzi: '德国人', pinyin: 'Dé guó rén', meaning: 'ドイツ人', group: 'country', note: 'Dé（2声）＋guó（2声）＋rén（2声）で全部2声！' },
+      { id: 7, hanzi: '韩国人', pinyin: 'Hán guó rén', meaning: '韓国人', group: 'country', note: 'Hán（2声）＋guó（2声）＋rén（2声）で全部2声！簡体字の「韩」に注意。' },
+      { id: 8, hanzi: '老师', pinyin: 'lǎo shī', meaning: '先生', group: 'school', note: 'lǎo（3声）＋shī（1声）。簡体字の「师」の形をチェック。' },
+      { id: 9, hanzi: '学生', pinyin: 'xué sheng', meaning: '学生', group: 'school', note: 'sheng は軽声（声調記号なし）。また x + u なので u は「ü」の発音！' },
+      { id: 10, hanzi: '留学生', pinyin: 'liú xué shēng', meaning: '留学生', group: 'school', note: '【手書きメモ】普通語では shēng が軽声（sheng）になることもある。x + u は「ü」の発音。' },
+      { id: 11, hanzi: '大学生', pinyin: 'dà xué shēng', meaning: '大学生', group: 'school', note: '【手書きメモ】普通語では shēng が軽声（sheng）になることもある。x + u は「ü」の発音。' },
+      { id: 12, hanzi: '高中生', pinyin: 'gāo zhōng shēng', meaning: '高校生', group: 'school', note: 'gāo（1声）＋zhōng（1声）＋shēng（1声）で全部1声！' },
+      { id: 13, hanzi: '车站', pinyin: 'chēzhàn', meaning: '駅・バス停', group: 'building', note: '【建物編】chē（1声）＋zhàn（4声）。電車の駅もバス停も「车站」で表します。' },
+      { id: 14, hanzi: '机场', pinyin: 'jīchǎng', meaning: '空港', group: 'building', note: '【建物編】jī（1声）＋chǎng（3声）。「首都机场」など空港のこと。簡体字の「机」「场」に注意。' },
+      { id: 15, hanzi: '银行', pinyin: 'yínháng', meaning: '銀行', group: 'building', note: '【建物編】yín（2声）＋háng（2声）で両方2声！「行」は xíng ではなく háng と読むのがひっかけポイント。' },
+      { id: 16, hanzi: '医院', pinyin: 'yīyuàn', meaning: '病院', group: 'building', note: '【建物編】yī（1声）＋yuàn（4声）。日本語の「医院」より広く総合病院も含みます。' },
+      { id: 17, hanzi: '邮局', pinyin: 'yóujú', meaning: '郵便局', group: 'building', note: '【建物編】yóu（2声）＋jú（2声）で両方2声！j + u なので jú の u は「ü」の発音！' },
+      { id: 18, hanzi: '饭店', pinyin: 'fàndiàn', meaning: 'ホテル（レストラン）', group: 'building', note: '【建物編・手書きメモ】fàn（4声）＋diàn（4声）。中国語では「ホテル（レストラン）」の意味！日本の「飯店（中華料理屋）」と意味がズレるので要注意。' }
+    ];
+
+    // Special Quiz Questions directly from the Handwritten Notes on the Printout
+    const MEMO_QUESTIONS = [
+      {
+        id: 'memo-jqx',
+        type: 'memo',
+        badge: '手書きメモ特訓',
+        prompt: 'プリント下部の重要ルール！\nj, q, x の後ろに u が付くとき（例：xué）、実際の母音の発音はどれ？',
+        highlight: 'j, q, x + u → ？',
+        answer: 'ü（口をすぼめた「イュ」）',
+        options: [
+          'ü（口をすぼめた「イュ」）',
+          'u（そのまま「ウ」）',
+          'o（丸く「オ」）',
+          'e（あいまいな「エ」）'
+        ],
+        explanation: '手書きメモ「j, q, x + u → "ü"」の通り！点（¨）は省略されて書かれますが、発音は ü です（例：学生 xué sheng）。',
+        speakText: '学生'
+      },
+      {
+        id: 'memo-neutral',
+        type: 'memo',
+        badge: '手書きメモ特訓',
+        prompt: 'プリントの手書きメモ（矢印）によると、留学生・大学生の「shēng」は普通語（普通話）でどう発音されることがある？',
+        highlight: 'liú xué shēng / dà xué shēng',
+        answer: '軽声（声調なし・軽く添える）',
+        options: [
+          '軽声（声調なし・軽く添える）',
+          '必ず4声（強く下げる）',
+          '3声（低く抑える）',
+          '発音せず省略する'
+        ],
+        explanation: '手書きメモ「←普通語＝軽声」のポイント！プリント表記は shēng（1声）ですが、実際の会話（普通話）では軽声で読まれることも多いです。',
+        speakText: '大学生'
+      },
+      {
+        id: 'memo-2ndtone',
+        type: 'memo',
+        badge: '声調まとめ特訓',
+        prompt: '今回の12単語のうち、3文字すべてが「2声（上がる音）」だけで構成されているペアはどれ？',
+        highlight: '2声 ＋ 2声 ＋ 2声',
+        answer: '德国人・韩国人',
+        options: [
+          '德国人・韩国人',
+          '中国人・英国人',
+          '美国人・法国人',
+          '日本人・高中生'
+        ],
+        explanation: 'Dé guó rén（ドイツ人）と Hán guó rén（韓国人）はすべて2声！一方、高中生（gāo zhōng shēng）はすべて1声です。',
+        speakText: '德国人'
+      },
+      {
+        id: 'memo-fandian',
+        type: 'memo',
+        badge: '建物編メモ特訓',
+        prompt: '建物編の手書きメモより！中国語の「饭店（fàndiàn）」の主な意味として正しいのは？',
+        highlight: '饭店 fàndiàn',
+        answer: 'ホテル（レストラン）',
+        options: [
+          'ホテル（レストラン）',
+          'コンビニエンスストア',
+          'スーパーマーケット',
+          'デパート（百貨店）'
+        ],
+        explanation: '手書きメモ「ホテル（レストラン）」の通り！中国では「前门饭店」のようにホテルや大きめのレストランを指します。',
+        speakText: '饭店'
+      },
+      {
+        id: 'memo-youju',
+        type: 'memo',
+        badge: '建物編×発音ルール',
+        prompt: '建物編の「邮局（yóujú）」の「jú」について、前回の手書きメモ（j, q, x + u）を当てはめると正しいのは？',
+        highlight: '邮局 yóujú',
+        answer: 'u は点が省略されているが「ü」と発音する',
+        options: [
+          'u は点が省略されているが「ü」と発音する',
+          'u はそのまま日本語の「ウ」と発音する',
+          'jú は必ず軽声（声調なし）で読む',
+          'y と u なので発音しない'
+        ],
+        explanation: 'j, q, x の後ろの u は「ü」の発音！さらに 邮局（yóujú）も 银行（yínháng）も「2声＋2声」のペアです。',
+        speakText: '邮局'
+      }
+    ];
+
+    // =========================================================================
+    // 2. State Management & Safe Storage
+    // =========================================================================
+    const STORAGE_KEY = 'chairingo_cn_quiz_v1';
+
+    function loadProgress() {
+      const defaults = {
+        xp: 0,
+        streak: 1,
+        lastStudyDate: new Date().toISOString().slice(0, 10),
+        masteredIds: [],
+        completedLessons: [],
+        soundEnabled: true,
+        ttsEnabled: true,
+        customVocab: null
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return { ...defaults, ...parsed };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    const state = {
+      tab: 'home', // 'home' | 'vocab' | 'share' | 'quiz' | 'result'
+      progress: loadProgress(),
+      vocab: DEFAULT_VOCAB.slice(),
+      redSheetPinyin: false,
+      redSheetMeaning: false,
+      vocabFilter: 'all', // 'all' | 'basic' | 'building'
+      quiz: null, // active quiz session object
+      lastResult: null
+    };
+
+    // Load custom vocab from progress or URL hash (#data=...)
+    function initVocab() {
+      let loadedFromHash = false;
+      try {
+        if (window.location.hash && window.location.hash.startsWith('#data=')) {
+          const encoded = window.location.hash.slice(6);
+          const jsonStr = decodeURIComponent(escape(atob(encoded)));
+          const arr = JSON.parse(jsonStr);
+          if (Array.isArray(arr) && arr.length >= 4) {
+            state.vocab = arr;
+            state.progress.customVocab = arr;
+            saveProgress();
+            loadedFromHash = true;
+          }
+        }
+      } catch (e) {
+        // Invalid hash, ignore safely
+      }
+      if (!loadedFromHash && Array.isArray(state.progress.customVocab) && state.progress.customVocab.length >= 4) {
+        state.vocab = state.progress.customVocab;
+      }
+    }
+    initVocab();
+
+    // =========================================================================
+    // 3. Audio Engine (Web Audio API SFX + Web Speech API zh-CN)
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSFX(type) {
+      if (!state.progress.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.06);
+            gain.gain.setValueAtTime(0.14, now + i * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.06);
+            osc.stop(now + i * 0.06 + 0.24);
+          });
+        } else if (type === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'tap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.16, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.36);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function speakChinese(text, rate = 0.92) {
+      if (!state.progress.ttsEnabled) return;
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('このブラウザは音声読み上げに未対応です');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh-cn')) ||
+                        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech synthesis errors
+      }
+    }
+
+    // =========================================================================
+    // 4. Tone Distractor Generator (Realistic Pinyin Tone Traps!)
+    // =========================================================================
+    const TONE_MAP = {
+      a: ['ā', 'á', 'ǎ', 'à', 'a'],
+      e: ['ē', 'é', 'ě', 'è', 'e'],
+      i: ['ī', 'í', 'ǐ', 'ì', 'i'],
+      o: ['ō', 'ó', 'ǒ', 'ò', 'o'],
+      u: ['ū', 'ú', 'ǔ', 'ù', 'u'],
+      A: ['Ā', 'Á', 'Ǎ', 'À', 'A'],
+      E: ['Ē', 'É', 'Ě', 'È', 'E'],
+      I: ['Ī', 'Í', 'Ǐ', 'Ì', 'I'],
+      O: ['Ō', 'Ó', 'Ǒ', 'Ò', 'O'],
+      U: ['Ū', 'Ú', 'Ǔ', 'Ù', 'U']
+    };
+
+    function mutateOneTone(pinyin) {
+      const chars = Array.from(pinyin);
+      const toneIndices = [];
+      chars.forEach((ch, idx) => {
+        for (const base in TONE_MAP) {
+          if (TONE_MAP[base].slice(0, 4).includes(ch)) {
+            toneIndices.push({ idx, base, ch });
+            break;
+          }
+        }
+      });
+      if (toneIndices.length === 0) return pinyin;
+      const pick = toneIndices[Math.floor(Math.random() * toneIndices.length)];
+      const alts = TONE_MAP[pick.base].filter(c => c !== pick.ch);
+      chars[pick.idx] = alts[Math.floor(Math.random() * alts.length)];
+      return chars.join('');
+    }
+
+    function generateToneDistractors(correctPinyin, count = 3) {
+      const set = new Set([correctPinyin]);
+      let tries = 0;
+      while (set.size < count + 1 && tries < 40) {
+        tries++;
+        const mutated = mutateOneTone(correctPinyin);
+        if (mutated !== correctPinyin) set.add(mutated);
+      }
+      // Fallback with other vocab pinyins if needed
+      for (const v of shuffle(state.vocab)) {
+        if (set.size >= count + 1) break;
+        set.add(v.pinyin);
+      }
+      set.delete(correctPinyin);
+      return Array.from(set).slice(0, count);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 5. Quiz Builder (4 Question Types Mixed)
+    // =========================================================================
+    function buildQuestion(vocabItem, mode) {
+      const others = shuffle(state.vocab.filter(v => v.id !== vocabItem.id));
+
+      if (mode === 'hanzi-to-jp') {
+        const opts = shuffle([vocabItem.meaning, ...others.slice(0, 3).map(v => v.meaning)]);
+        return {
+          id: `h2j-${vocabItem.id}-${Math.random().toString(36).slice(2, 6)}`,
+          vocabId: vocabItem.id,
+          type: 'hanzi-to-jp',
+          badge: '意味を当てよう',
+          prompt: 'この中国語の意味はどれ？',
+          hanzi: vocabItem.hanzi,
+          pinyin: vocabItem.pinyin,
+          showPinyin: true,
+          answer: vocabItem.meaning,
+          options: opts,
+          explanation: `${vocabItem.hanzi}（${vocabItem.pinyin}）＝「${vocabItem.meaning}」\n${vocabItem.note || ''}`,
+          speakText: vocabItem.hanzi
+        };
+      }
+
+      if (mode === 'jp-to-pinyin') {
+        const toneTraps = generateToneDistractors(vocabItem.pinyin, 3);
+        const opts = shuffle([vocabItem.pinyin, ...toneTraps]);
+        return {
+          id: `j2p-${vocabItem.id}-${Math.random().toString(36).slice(2, 6)}`,
+          vocabId: vocabItem.id,
+          type: 'jp-to-pinyin',
+          badge: '声調・ピンイン特訓',
+          prompt: '正しいピンイン（声調）を選ぼう！',
+          hanzi: vocabItem.meaning,
+          subHint: vocabItem.hanzi,
+          answer: vocabItem.pinyin,
+          options: opts,
+          explanation: `正解は ${vocabItem.pinyin}！\n${vocabItem.note || ''}`,
+          speakText: vocabItem.hanzi
+        };
+      }
+
+      if (mode === 'listening') {
+        const opts = shuffle([
+          `${vocabItem.hanzi}（${vocabItem.meaning}）`,
+          ...others.slice(0, 3).map(v => `${v.hanzi}（${v.meaning}）`)
+        ]);
+        return {
+          id: `lis-${vocabItem.id}-${Math.random().toString(36).slice(2, 6)}`,
+          vocabId: vocabItem.id,
+          type: 'listening',
+          badge: 'リスニング問題',
+          prompt: '音声を聞いて、正しい単語を選ぼう',
+          hanzi: vocabItem.hanzi,
+          pinyin: vocabItem.pinyin,
+          answer: `${vocabItem.hanzi}（${vocabItem.meaning}）`,
+          options: opts,
+          explanation: `${vocabItem.hanzi}（${vocabItem.pinyin}）＝「${vocabItem.meaning}」\n${vocabItem.note || ''}`,
+          speakText: vocabItem.hanzi,
+          hintRevealed: false
+        };
+      }
+
+      // Default: jp-to-hanzi
+      const opts = shuffle([vocabItem.hanzi, ...others.slice(0, 3).map(v => v.hanzi)]);
+      return {
+        id: `j2h-${vocabItem.id}-${Math.random().toString(36).slice(2, 6)}`,
+        vocabId: vocabItem.id,
+        type: 'jp-to-hanzi',
+        badge: '簡体字を選ぼう',
+        prompt: 'この意味に合う簡体字はどれ？',
+        hanzi: vocabItem.meaning,
+        answer: vocabItem.hanzi,
+        options: opts,
+        explanation: `${vocabItem.hanzi}（${vocabItem.pinyin}）＝「${vocabItem.meaning}」\n${vocabItem.note || ''}`,
+        speakText: vocabItem.hanzi
+      };
+    }
+
+    function startLesson(lessonId) {
+      playSFX('tap');
+      let queue = [];
+      let title = '';
+
+      if (lessonId === 'unit1') {
+        title = 'レッスン1：国・国籍（1〜7）';
+        const items = state.vocab.filter(v => v.group === 'country');
+        const pool = items.length >= 4 ? items : state.vocab.slice(0, 7);
+        const modes = ['hanzi-to-jp', 'jp-to-pinyin', 'listening', 'jp-to-hanzi'];
+        queue = shuffle(pool).map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
+        // Add 1 tone-focus bonus from unit1
+        if (pool.length > 0) {
+          queue.push(buildQuestion(pool[Math.floor(Math.random() * pool.length)], 'jp-to-pinyin'));
+        }
+      } else if (lessonId === 'unit2') {
+        title = 'レッスン2：学校・人＋メモ（8〜12）';
+        const items = state.vocab.filter(v => v.group === 'school');
+        const pool = items.length >= 3 ? items : state.vocab.slice(7);
+        const modes = ['hanzi-to-jp', 'jp-to-pinyin', 'listening', 'jp-to-pinyin', 'jp-to-hanzi'];
+        queue = shuffle(pool).map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
+        // Include handwritten memo questions
+        queue.push({ ...MEMO_QUESTIONS[0], options: shuffle(MEMO_QUESTIONS[0].options) });
+        queue.push({ ...MEMO_QUESTIONS[1], options: shuffle(MEMO_QUESTIONS[1].options) });
+      } else if (lessonId === 'unit3') {
+        title = 'レッスン3：建物編（6語）';
+        const items = state.vocab.filter(v => v.group === 'building');
+        const pool = items.length >= 4 ? items : state.vocab.slice(-6);
+        const modes = ['hanzi-to-jp', 'jp-to-pinyin', 'listening', 'jp-to-hanzi', 'jp-to-pinyin', 'hanzi-to-jp'];
+        queue = shuffle(pool).map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
+        const buildingMemos = MEMO_QUESTIONS.filter(m => m.id === 'memo-fandian' || m.id === 'memo-youju');
+        buildingMemos.forEach(m => queue.push({ ...m, options: shuffle(m.options) }));
+      } else if (lessonId === 'listening') {
+        title = 'リスニング特訓（全範囲）';
+        queue = shuffle(state.vocab).slice(0, 8).map(item => buildQuestion(item, 'listening'));
+      } else {
+        title = '総合小テスト（全範囲＋建物編）';
+        const picked = shuffle(state.vocab).slice(0, 8);
+        const modes = ['jp-to-pinyin', 'hanzi-to-jp', 'listening', 'jp-to-hanzi'];
+        queue = picked.map((item, idx) => buildQuestion(item, modes[idx % modes.length]));
+        const memoPicked = shuffle(MEMO_QUESTIONS).slice(0, 2).map(q => ({ ...q, options: shuffle(q.options) }));
+        queue = shuffle([...queue, ...memoPicked]);
+      }
+
+      state.quiz = {
+        lessonId,
+        title,
+        queue,
+        totalInitial: queue.length,
+        answeredCorrectly: 0,
+        totalAttempts: 0,
+        hearts: 5,
+        combo: 0,
+        maxCombo: 0,
+        selectedOption: null,
+        checked: false,
+        isCorrect: false,
+        missedItems: [],
+        retriedCount: 0
+      };
+      state.tab = 'quiz';
+      render();
+
+      // Auto-speak if first question is listening
+      if (state.quiz.queue[0] && state.quiz.queue[0].type === 'listening') {
+        setTimeout(() => speakChinese(state.quiz.queue[0].speakText), 320);
+      }
+    }
+
+    // =========================================================================
+    // 6. UI Helpers (Mascot SVG & Toast)
+    // =========================================================================
+    function mascotSVG(mood = 'happy', size = 56) {
+      // Cute Apple-Owl Mascot ("チャイりんご")
+      const eyeY = mood === 'sad' ? 35 : 33;
+      const mouthPath = mood === 'happy'
+        ? 'M 27 42 Q 32 47 37 42'
+        : mood === 'excited'
+        ? 'M 25 41 Q 32 50 39 41 Z'
+        : 'M 27 45 Q 32 41 37 45';
+      const bodyColor = mood === 'sad' ? '#FF7675' : '#58CC02';
+      const bellyColor = mood === 'sad' ? '#FFEAA7' : '#D7FFB8';
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+          <!-- Leaf & Stem -->
+          <path d="M32 12 C32 7, 36 5, 38 4" stroke="#795548" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M33 10 C39 5, 47 7, 45 14 C40 16, 35 14, 33 10 Z" fill="#58CC02" stroke="#46A302" stroke-width="2"/>
+          <!-- Apple Owl Body -->
+          <rect x="10" y="13" width="44" height="44" rx="20" fill="${bodyColor}"/>
+          <ellipse cx="32" cy="43" rx="14" ry="11" fill="${bellyColor}"/>
+          <!-- Eyes -->
+          <circle cx="23" cy="${eyeY}" r="6.5" fill="white"/>
+          <circle cx="41" cy="${eyeY}" r="6.5" fill="white"/>
+          <circle cx="24" cy="${eyeY}" r="3.2" fill="#2D3436"/>
+          <circle cx="40" cy="${eyeY}" r="3.2" fill="#2D3436"/>
+          <circle cx="25" cy="${eyeY - 1.2}" r="1.1" fill="white"/>
+          <circle cx="41" cy="${eyeY - 1.2}" r="1.1" fill="white"/>
+          <!-- Cheeks -->
+          <ellipse cx="16" cy="39" rx="3" ry="1.8" fill="#FF8A80" opacity="0.7"/>
+          <ellipse cx="48" cy="39" rx="3" ry="1.8" fill="#FF8A80" opacity="0.7"/>
+          <!-- Beak / Smile -->
+          <path d="${mouthPath}" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" fill="${mood === 'excited' ? '#FBBF24' : 'none'}"/>
+        </svg>
+      `;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      inner.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 7. Renderers for Each View
+    // =========================================================================
+    function renderTopStatsBar() {
+      const masteryPct = state.vocab.length > 0
+        ? Math.round((state.progress.masteredIds.filter(id => state.vocab.some(v => v.id === id)).length / state.vocab.length) * 100)
+        : 0;
+      return `
+        <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b-2 border-slate-100 px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            ${mascotSVG('happy', 32)}
+            <div>
+              <div class="text-sm font-black tracking-tight text-slate-800 leading-none">チャイりんご</div>
+              <div class="text-[11px] font-bold text-emerald-600 mt-0.5">中国語小テスト対策</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-xl" title="連続学習">
+              <span class="text-sm">🔥</span>
+              <span class="text-xs font-black text-amber-600">${state.progress.streak}日</span>
+            </div>
+            <div class="flex items-center gap-1 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-xl" title="獲得XP">
+              <span class="text-sm">⚡</span>
+              <span class="text-xs font-black text-sky-600">${state.progress.xp} XP</span>
+            </div>
+            <div class="flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl" title="習得率">
+              <span class="text-xs font-black text-emerald-600">${masteryPct}%</span>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderBottomNav() {
+      const tabs = [
+        { id: 'home', label: 'レッスン', icon: '🎯' },
+        { id: 'vocab', label: '単語＆メモ', icon: '📖' },
+        { id: 'share', label: '共有・編集', icon: '📲' }
+      ];
+      return `
+        <nav class="sticky bottom-0 z-20 bg-white border-t-2 border-slate-100 px-2 pt-2 safe-bottom grid grid-cols-3 gap-1">
+          ${tabs.map(t => {
+            const active = state.tab === t.id;
+            return `
+              <button data-nav="${t.id}" class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition-colors ${active ? 'bg-sky-50 text-sky-600 border-2 border-sky-200' : 'text-slate-400 border-2 border-transparent hover:bg-slate-50'}">
+                <span class="text-xl leading-none">${t.icon}</span>
+                <span class="text-[11px] font-extrabold mt-1">${t.label}</span>
+              </button>
+            `;
+          }).join('')}
+        </nav>
+      `;
+    }
+
+    function renderHomeView() {
+      const completed = new Set(state.progress.completedLessons || []);
+      const lessons = [
+        {
+          id: 'unit1',
+          num: 'STEP 1',
+          title: '国・国籍マスター（1〜7）',
+          desc: '中国人・日本人・美国人〜韩国人',
+          btnClass: 'btn-green',
+          offset: 'self-center',
+          icon: '🌏'
+        },
+        {
+          id: 'unit2',
+          num: 'STEP 2',
+          title: '学校・人＋手書きメモ（8〜12）',
+          desc: '老师・学生〜高中生＆軽声・üルール',
+          btnClass: 'btn-blue',
+          offset: 'self-end',
+          icon: '🏫'
+        },
+        {
+          id: 'unit3',
+          num: 'STEP 3',
+          title: '建物編マスター（6語）',
+          desc: '车站・机场・银行・医院・邮局・饭店',
+          btnClass: 'btn-red',
+          offset: 'self-start',
+          icon: '🏢'
+        },
+        {
+          id: 'listening',
+          num: 'STEP 4',
+          title: 'リスニング特訓',
+          desc: '中国語ネイティブ音声だけで当てる',
+          btnClass: 'btn-purple',
+          offset: 'self-end',
+          icon: '🎧'
+        },
+        {
+          id: 'all',
+          num: 'FINAL',
+          title: '総合小テスト（全範囲ランダム）',
+          desc: '国・学校・建物編＋メモから10問出題',
+          btnClass: 'btn-gold',
+          offset: 'self-center',
+          icon: '🏆'
+        }
+      ];
+
+      return `
+        ${renderTopStatsBar()}
+        <main class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-5 space-y-5">
+          <!-- Unit Banner -->
+          <div class="rounded-3xl bg-gradient-to-br from-[#58CC02] to-[#46A302] p-5 text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10 flex items-center justify-between gap-3">
+              <div>
+                <div class="inline-block bg-white/20 text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">今回の小テスト範囲</div>
+                <h1 class="text-xl font-black leading-snug">第1回 単語テスト攻略</h1>
+                <p class="text-xs font-bold text-white/90 mt-1">全${state.vocab.length}単語（国・学校・建物編）＋手書きメモ対応</p>
+              </div>
+              <div class="animate-float">${mascotSVG('excited', 64)}</div>
+            </div>
+          </div>
+
+          <!-- Duolingo-style Winding Path -->
+          <div class="py-2 flex flex-col items-center space-y-5">
+            ${lessons.map((l, idx) => {
+              const isDone = completed.has(l.id);
+              return `
+                <div class="w-[92%] max-w-sm ${l.offset} transition-transform">
+                  <button data-start-lesson="${l.id}" class="w-full text-left flex items-center gap-4 p-3.5 rounded-3xl bg-white border-2 ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-[0_4px_0_#E5E5E5] active:translate-y-0.5 active:shadow-[0_1px_0_#E5E5E5] transition-all">
+                    <div class="btn-3d ${l.btnClass} w-16 h-16 rounded-full flex items-center justify-center text-2xl shrink-0 relative">
+                      ${l.icon}
+                      ${isDone ? '<span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-white text-xs font-black flex items-center justify-center">✓</span>' : ''}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-500">${l.num}</span>
+                        ${isDone ? '<span class="text-[10px] font-black text-emerald-600">クリア済</span>' : ''}
+                      </div>
+                      <div class="text-base font-black text-slate-800 mt-0.5 truncate">${l.title}</div>
+                      <div class="text-xs font-medium text-slate-500 truncate">${l.desc}</div>
+                    </div>
+                    <span class="text-slate-300 font-black text-lg pr-1">›</span>
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Quick Note Card -->
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4">
+            <div class="flex items-center gap-2 text-amber-800 font-black text-sm mb-1.5">
+              <span>✏️</span> プリント手書きメモの要点
+            </div>
+            <ul class="text-xs font-bold text-amber-900/80 space-y-1.5 leading-relaxed">
+              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">j, q, x + u → "ü"</span>（学生 xué の u は ü の音！）</li>
+              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">留学生・大学生の shēng</span> は普通語では軽声になることも</li>
+              <li>・<span class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-black">饭店 fàndiàn</span> ＝ ホテル（レストラン）</li>
+            </ul>
+          </div>
+        </main>
+        ${renderBottomNav()}
+      `;
+    }
+
+    function renderVocabView() {
+      const mastered = new Set(state.progress.masteredIds || []);
+      const filteredVocab = state.vocab.filter(v => {
+        if (state.vocabFilter === 'building') return v.group === 'building';
+        if (state.vocabFilter === 'basic') return v.group !== 'building';
+        return true;
+      });
+      return `
+        ${renderTopStatsBar()}
+        <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-black text-slate-800">単語帳（${filteredVocab.length}語）</h2>
+            <div class="flex gap-1.5">
+              <button id="toggle-red-pinyin" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.redSheetPinyin ? 'bg-rose-500 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">
+                ピンイン隠し
+              </button>
+              <button id="toggle-red-meaning" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.redSheetMeaning ? 'bg-rose-500 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">
+                意味隠し
+              </button>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-vfilter="all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.vocabFilter === 'all' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200'}">すべて</button>
+            <button data-vfilter="basic" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.vocabFilter === 'basic' ? 'bg-sky-500 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200'}">国・学校</button>
+            <button data-vfilter="building" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${state.vocabFilter === 'building' ? 'bg-rose-500 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}">🏢 建物編</button>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">🔊 ボタンをタップすると中国語の発音が流れます。</p>
+
+          <div class="space-y-2.5">
+            ${filteredVocab.map((item, i) => {
+              const isMastered = mastered.has(item.id);
+              return `
+                <div class="rounded-2xl bg-white border-2 ${isMastered ? 'border-emerald-200' : 'border-slate-200'} p-3.5 shadow-[0_2px_0_#E5E5E5]">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <button data-speak="${escapeHtml(item.hanzi)}" class="btn-3d btn-blue w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" aria-label="発音を聞く">
+                        🔊
+                      </button>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-black text-slate-400">${i + 1}.</span>
+                          <span class="text-lg font-black text-slate-800">${escapeHtml(item.hanzi)}</span>
+                          ${isMastered ? '<span class="text-[10px] font-black bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-md">習得</span>' : ''}
+                        </div>
+                        <div class="mt-0.5 inline-block text-sm font-bold text-sky-600 px-1 transition-all ${state.redSheetPinyin ? 'red-sheet-hidden' : ''}">
+                          ${escapeHtml(item.pinyin)}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="inline-block text-sm font-black text-slate-700 px-1.5 py-0.5 transition-all ${state.redSheetMeaning ? 'red-sheet-hidden' : ''}">
+                        ${escapeHtml(item.meaning)}
+                      </div>
+                    </div>
+                  </div>
+                  ${item.note ? `<div class="mt-2 pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-500 leading-relaxed">💡 ${escapeHtml(item.note)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Handwritten Memo Section -->
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4 space-y-2">
+            <div class="text-sm font-black text-amber-900">📝 プリントの手書きメモまとめ</div>
+            <div class="bg-white rounded-xl p-3 border border-amber-200 text-xs text-slate-700 space-y-1.5">
+              <div><span class="font-black text-amber-700">1. j, q, x + u → "ü"</span><br>ピンインでは点が省略されますが、発音は「ü」です（例：学生 xué sheng）。</div>
+              <div><span class="font-black text-amber-700">2. 普通語＝軽声</span><br>留学生（liú xué shēng）・大学生（dà xué shēng）の末尾 shēng は軽声で読まれることもあります。</div>
+              <div><span class="font-black text-amber-700">3. 追加メモ：中学生</span><br>プリント下部メモ「zhōng sheng」（※一般的には 初中生 chū zhōng shēng / 中学生 zhōng xué shēng）。</div>
+            </div>
+          </div>
+        </main>
+        ${renderBottomNav()}
+      `;
+    }
+
+    function renderShareView() {
+      return `
+        ${renderTopStatsBar()}
+        <main class="flex-1 overflow-y-auto px-4 py-5 space-y-5">
+          <h2 class="text-lg font-black text-slate-800">設定・友だちと共有</h2>
+
+          <!-- Audio Settings -->
+          <div class="rounded-2xl bg-white border-2 border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-black text-slate-400 uppercase tracking-wider">サウンド設定</div>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-black text-slate-800">効果音（正解・不正解音）</div>
+                <div class="text-xs text-slate-500">タップ音とクリア効果音</div>
+              </div>
+              <button id="toggle-sfx" class="w-12 h-7 rounded-full transition-colors p-1 ${state.progress.soundEnabled ? 'bg-[#58CC02]' : 'bg-slate-300'}">
+                <div class="w-5 h-5 rounded-full bg-white shadow transition-transform ${state.progress.soundEnabled ? 'translate-x-5' : 'translate-x-0'}"></div>
+              </button>
+            </div>
+            <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-black text-slate-800">中国語音声（zh-CN）</div>
+                <div class="text-xs text-slate-500">リスニングと発音読み上げ</div>
+              </div>
+              <button id="toggle-tts" class="w-12 h-7 rounded-full transition-colors p-1 ${state.progress.ttsEnabled ? 'bg-[#58CC02]' : 'bg-slate-300'}">
+                <div class="w-5 h-5 rounded-full bg-white shadow transition-transform ${state.progress.ttsEnabled ? 'translate-x-5' : 'translate-x-0'}"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Word Form (For Future Quizzes) -->
+          <div class="rounded-2xl bg-white border-2 border-slate-200 p-4 space-y-3">
+            <div class="text-xs font-black text-slate-400 uppercase tracking-wider">次回の小テスト用に単語を追加</div>
+            <div class="grid grid-cols-1 gap-2">
+              <input id="add-hanzi" type="text" placeholder="簡体字（例：初中生）" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-sky-400">
+              <input id="add-pinyin" type="text" placeholder="ピンイン（例：chū zhōng shēng）" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-sky-400">
+              <input id="add-meaning" type="text" placeholder="日本語訳（例：中学生）" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-200 text-sm font-bold focus:outline-none focus:border-sky-400">
+            </div>
+            <button id="add-vocab-btn" class="btn-3d btn-green w-full py-2.5 rounded-xl text-sm font-black">＋ 単語を追加する</button>
+          </div>
+
+          <!-- Share with Classmates -->
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 space-y-3">
+            <div class="text-sm font-black text-sky-900">📲 クラスの友だちに共有する</div>
+            <p class="text-xs text-sky-800/80 leading-relaxed">
+              追加した単語も含めて共有用リンク（データ付き）をコピーできます。GitHub Pages等で公開したURLの後ろに貼るだけで全員に最新単語が反映されます。
+            </p>
+            <button id="copy-share-btn" class="btn-3d btn-blue w-full py-2.5 rounded-xl text-sm font-black">共有リンクをコピー</button>
+          </div>
+
+          <!-- Reset -->
+          <div class="rounded-2xl bg-white border-2 border-slate-200 p-4 flex items-center justify-between">
+            <div>
+              <div class="text-sm font-black text-slate-800">学習記録と単語を初期化</div>
+              <div class="text-xs text-slate-500">初期の18単語（建物編含む）に戻します</div>
+            </div>
+            <button id="reset-all-btn" class="px-3 py-1.5 rounded-xl border-2 border-rose-200 text-rose-500 text-xs font-black hover:bg-rose-50">リセット</button>
+          </div>
+        </main>
+        ${renderBottomNav()}
+      `;
+    }
+
+    function renderQuizView() {
+      const qz = state.quiz;
+      const q = qz.queue[0];
+      if (!q) return '';
+
+      const progressPct = Math.min(100, Math.round((qz.answeredCorrectly / qz.totalInitial) * 100));
+
+      return `
+        <!-- Top Quiz Bar -->
+        <header class="px-4 pt-4 pb-2 flex items-center gap-3 bg-white">
+          <button id="quiz-close-btn" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-slate-100 text-xl font-black" aria-label="閉じる">✕</button>
+          <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-[#58CC02] rounded-full transition-all duration-300 relative" style="width: ${Math.max(6, progressPct)}%">
+              <div class="absolute top-1 left-2 right-2 h-1 bg-white/30 rounded-full"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 text-rose-500 font-black text-sm shrink-0">
+            <span>❤️</span><span>${qz.hearts}</span>
+          </div>
+        </header>
+
+        <!-- Main Question Body -->
+        <main class="flex-1 overflow-y-auto px-5 py-3 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-block text-[11px] font-black px-2.5 py-1 rounded-full ${q.type === 'memo' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700'}">
+              ${escapeHtml(q.badge)}
+            </span>
+            ${qz.combo >= 2 ? `<span class="text-xs font-black text-amber-500 animate-pop">🔥 ${qz.combo} 連続正解！</span>` : ''}
+          </div>
+
+          <h2 class="text-lg font-black text-slate-800 leading-snug whitespace-pre-line mb-4">
+            ${escapeHtml(q.prompt)}
+          </h2>
+
+          <!-- Stimulus Card -->
+          <div class="mb-5">
+            ${q.type === 'listening' ? `
+              <div class="rounded-3xl bg-sky-50 border-2 border-sky-200 p-5 flex flex-col items-center justify-center gap-3">
+                <div class="flex items-center gap-3">
+                  <button id="quiz-speak-normal" class="btn-3d btn-blue w-20 h-20 rounded-3xl flex items-center justify-center text-3xl" aria-label="通常速度で再生">🔊</button>
+                  <button id="quiz-speak-slow" class="btn-3d bg-white border-2 border-sky-300 text-sky-600 shadow-[0_4px_0_#7DD3FC] w-14 h-14 rounded-2xl flex flex-col items-center justify-center" aria-label="ゆっくり再生">
+                    <span class="text-lg leading-none">🐢</span>
+                    <span class="text-[10px] font-black mt-0.5">0.65x</span>
+                  </button>
+                </div>
+                <button id="quiz-listening-hint" class="text-xs font-extrabold text-sky-600 underline decoration-sky-300 underline-offset-2">
+                  ${q.hintRevealed ? `ヒント：${escapeHtml(q.pinyin)}` : '音が出ない / ピンインヒントを見る'}
+                </button>
+              </div>
+            ` : q.type === 'memo' ? `
+              <div class="rounded-3xl bg-amber-50 border-2 border-amber-200 p-5 text-center">
+                <div class="text-xl font-black text-amber-900 tracking-wide">${escapeHtml(q.highlight)}</div>
+              </div>
+            ` : `
+              <div class="rounded-3xl bg-slate-50 border-2 border-slate-200 p-5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-3xl font-black text-slate-800 tracking-wide">${escapeHtml(q.hanzi)}</div>
+                  ${q.showPinyin && q.pinyin ? `<div class="text-base font-bold text-sky-600 mt-1">${escapeHtml(q.pinyin)}</div>` : ''}
+                  ${q.subHint ? `<div class="text-sm font-bold text-slate-400 mt-1">簡体字：${escapeHtml(q.subHint)}</div>` : ''}
+                </div>
+                ${q.speakText && q.type !== 'jp-to-pinyin' ? `
+                  <button id="quiz-speak-normal" class="btn-3d btn-blue w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0" aria-label="発音を聞く">🔊</button>
+                ` : ''}
+              </div>
+            `}
+          </div>
+
+          <!-- Options List -->
+          <div class="space-y-2.5 mt-auto pb-4">
+            ${q.options.map((opt, idx) => {
+              let cls = 'option-card';
+              if (qz.checked) {
+                if (opt === q.answer) cls += ' correct';
+                else if (opt === qz.selectedOption) cls += ' wrong animate-shake';
+                else cls += ' opacity-55';
+              } else if (opt === qz.selectedOption) {
+                cls += ' selected';
+              }
+              return `
+                <button data-option-idx="${idx}" ${qz.checked ? 'disabled' : ''} class="${cls} w-full px-4 py-3.5 rounded-2xl text-left flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg border-2 border-current/25 flex items-center justify-center text-xs font-black shrink-0">${idx + 1}</span>
+                  <span class="text-base font-extrabold leading-snug">${escapeHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </main>
+
+        <!-- Bottom Action / Feedback Sheet -->
+        ${!qz.checked ? `
+          <div class="p-4 bg-white border-t-2 border-slate-100 safe-bottom">
+            <button id="quiz-check-btn" ${qz.selectedOption === null ? 'disabled' : ''} class="btn-3d btn-green w-full py-3.5 rounded-2xl text-base font-black tracking-wide">
+              答え合わせ
+            </button>
+          </div>
+        ` : `
+          <div class="p-4 safe-bottom animate-slide-up border-t-2 ${qz.isCorrect ? 'bg-[#D7FFB8] border-[#B8F28B]' : 'bg-[#FFDFE0] border-[#FFC1C1]'}">
+            <div class="flex items-start gap-3 mb-3">
+              ${mascotSVG(qz.isCorrect ? 'excited' : 'sad', 44)}
+              <div class="flex-1 min-w-0">
+                <div class="text-base font-black ${qz.isCorrect ? 'text-[#46A302]' : 'text-[#EA2B2B]'}">
+                  ${qz.isCorrect ? 'ナイス！正解 🎉' : 'おしい！あとでもう一度復習するよ'}
+                </div>
+                <div class="text-xs font-bold ${qz.isCorrect ? 'text-[#3B8702]' : 'text-[#B91C1C]'} mt-1 whitespace-pre-line leading-relaxed">
+                  ${escapeHtml(q.explanation)}
+                </div>
+              </div>
+              ${q.speakText ? `<button id="feedback-speak-btn" class="w-9 h-9 rounded-xl bg-white/80 flex items-center justify-center text-base shrink-0 shadow-sm">🔊</button>` : ''}
+            </div>
+            <button id="quiz-next-btn" class="btn-3d ${qz.isCorrect ? 'btn-green' : 'btn-red'} w-full py-3.5 rounded-2xl text-base font-black tracking-wide">
+              つぎへ進む
+            </button>
+          </div>
+        `}
+      `;
+    }
+
+    function renderResultView() {
+      const r = state.lastResult;
+      if (!r) return renderHomeView();
+      const accuracy = r.totalAttempts > 0 ? Math.round((r.answeredCorrectly / r.totalAttempts) * 100) : 100;
+      const passed = r.hearts > 0;
+
+      return `
+        <main class="flex-1 overflow-y-auto px-5 py-8 flex flex-col items-center text-center">
+          <div class="animate-float mb-3">${mascotSVG(passed ? 'excited' : 'sad', 92)}</div>
+          <h1 class="text-2xl font-black text-slate-800 mb-1">
+            ${passed ? 'レッスンクリア！🎉' : 'ハートがなくなりました！'}
+          </h1>
+          <p class="text-sm font-bold text-slate-500 mb-6">${escapeHtml(r.title)}</p>
+
+          <!-- Stat Cards -->
+          <div class="grid grid-cols-3 gap-2.5 w-full mb-6">
+            <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3">
+              <div class="text-[11px] font-black text-amber-600">獲得XP</div>
+              <div class="text-xl font-black text-amber-700 mt-0.5">+${r.earnedXp}</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3">
+              <div class="text-[11px] font-black text-emerald-600">正答率</div>
+              <div class="text-xl font-black text-emerald-700 mt-0.5">${accuracy}%</div>
+            </div>
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3">
+              <div class="text-[11px] font-black text-sky-600">最大コンボ</div>
+              <div class="text-xl font-black text-sky-700 mt-0.5">${r.maxCombo}🔥</div>
+            </div>
+          </div>
+
+          ${r.missedItems.length > 0 ? `
+            <div class="w-full text-left rounded-2xl bg-rose-50 border-2 border-rose-200 p-4 mb-6">
+              <div class="text-xs font-black text-rose-700 mb-2">今回つまずいたポイント（要チェック）</div>
+              <div class="space-y-1.5">
+                ${r.missedItems.map(m => `
+                  <div class="bg-white rounded-xl px-3 py-2 text-xs font-bold text-slate-700 flex items-center justify-between gap-2 border border-rose-100">
+                    <span>${escapeHtml(m.label)}</span>
+                    <span class="text-rose-600 font-black">${escapeHtml(m.answer)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="w-full rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4 mb-6 text-xs font-black text-emerald-700">
+              パーフェクト！小テスト本番もこの調子でバッチリです！
+            </div>
+          `}
+
+          <div class="w-full space-y-2.5 mt-auto">
+            <button id="result-retry-btn" class="btn-3d btn-blue w-full py-3.5 rounded-2xl text-base font-black">もう一度挑戦する</button>
+            <button id="result-home-btn" class="btn-3d btn-green w-full py-3.5 rounded-2xl text-base font-black">ホームに戻る</button>
+          </div>
+        </main>
+      `;
+    }
+
+    // =========================================================================
+    // 8. Main Render & Event Wiring
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (state.tab === 'home') root.innerHTML = renderHomeView();
+      else if (state.tab === 'vocab') root.innerHTML = renderVocabView();
+      else if (state.tab === 'share') root.innerHTML = renderShareView();
+      else if (state.tab === 'quiz') root.innerHTML = renderQuizView();
+      else if (state.tab === 'result') root.innerHTML = renderResultView();
+      attachListeners();
+    }
+
+    function attachListeners() {
+      // Bottom Nav
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSFX('tap');
+          state.tab = btn.getAttribute('data-nav');
+          render();
+        });
+      });
+
+      // Home: Start Lesson
+      document.querySelectorAll('[data-start-lesson]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          startLesson(btn.getAttribute('data-start-lesson'));
+        });
+      });
+
+      // Vocab: Category filter
+      document.querySelectorAll('[data-vfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSFX('tap');
+          state.vocabFilter = btn.getAttribute('data-vfilter');
+          render();
+        });
+      });
+
+      // Vocab: Speak buttons
+      document.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          speakChinese(btn.getAttribute('data-speak'));
+        });
+      });
+
+      // Vocab: Red sheet toggles
+      const redPinyinBtn = document.getElementById('toggle-red-pinyin');
+      if (redPinyinBtn) {
+        redPinyinBtn.addEventListener('click', () => {
+          playSFX('tap');
+          state.redSheetPinyin = !state.redSheetPinyin;
+          render();
+        });
+      }
+      const redMeaningBtn = document.getElementById('toggle-red-meaning');
+      if (redMeaningBtn) {
+        redMeaningBtn.addEventListener('click', () => {
+          playSFX('tap');
+          state.redSheetMeaning = !state.redSheetMeaning;
+          render();
+        });
+      }
+
+      // Share / Settings
+      const sfxToggle = document.getElementById('toggle-sfx');
+      if (sfxToggle) {
+        sfxToggle.addEventListener('click', () => {
+          state.progress.soundEnabled = !state.progress.soundEnabled;
+          saveProgress();
+          if (state.progress.soundEnabled) playSFX('tap');
+          render();
+        });
+      }
+      const ttsToggle = document.getElementById('toggle-tts');
+      if (ttsToggle) {
+        ttsToggle.addEventListener('click', () => {
+          state.progress.ttsEnabled = !state.progress.ttsEnabled;
+          saveProgress();
+          playSFX('tap');
+          render();
+        });
+      }
+
+      const addVocabBtn = document.getElementById('add-vocab-btn');
+      if (addVocabBtn) {
+        addVocabBtn.addEventListener('click', () => {
+          const hanzi = document.getElementById('add-hanzi').value.trim();
+          const pinyin = document.getElementById('add-pinyin').value.trim();
+          const meaning = document.getElementById('add-meaning').value.trim();
+          if (!hanzi || !pinyin || !meaning) {
+            showToast('簡体字・ピンイン・日本語訳をすべて入力してね');
+            return;
+          }
+          const nextId = state.vocab.reduce((m, v) => Math.max(m, Number(v.id) || 0), 0) + 1;
+          state.vocab.push({
+            id: nextId,
+            hanzi,
+            pinyin,
+            meaning,
+            group: 'school',
+            note: '追加した単語'
+          });
+          state.progress.customVocab = state.vocab;
+          saveProgress();
+          playSFX('correct');
+          showToast(`「${hanzi}」を追加しました！`);
+          render();
+        });
+      }
+
+      const copyShareBtn = document.getElementById('copy-share-btn');
+      if (copyShareBtn) {
+        copyShareBtn.addEventListener('click', () => {
+          try {
+            const payload = btoa(unescape(encodeURIComponent(JSON.stringify(state.vocab))));
+            const baseUrl = window.location.href.split('#')[0];
+            const shareUrl = `${baseUrl}#data=${payload}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(() => {
+                playSFX('correct');
+                showToast('共有リンクをコピーしました！');
+              }).catch(() => fallbackCopy(shareUrl));
+            } else {
+              fallbackCopy(shareUrl);
+            }
+          } catch (e) {
+            showToast('コピーに失敗しました');
+          }
+        });
+      }
+
+      const resetAllBtn = document.getElementById('reset-all-btn');
+      if (resetAllBtn) {
+        resetAllBtn.addEventListener('click', () => {
+          state.vocab = DEFAULT_VOCAB.slice();
+          state.progress = {
+            xp: 0,
+            streak: 1,
+            lastStudyDate: new Date().toISOString().slice(0, 10),
+            masteredIds: [],
+            completedLessons: [],
+            soundEnabled: true,
+            ttsEnabled: true,
+            customVocab: null
+          };
+          saveProgress();
+          playSFX('tap');
+          showToast('初期状態にリセットしました');
+          render();
+        });
+      }
+
+      // Quiz Interactions
+      const qz = state.quiz;
+      if (state.tab === 'quiz' && qz && qz.queue[0]) {
+        const q = qz.queue[0];
+
+        const closeBtn = document.getElementById('quiz-close-btn');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            const modal = document.getElementById('exit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          });
+        }
+
+        const speakNormal = document.getElementById('quiz-speak-normal');
+        if (speakNormal) {
+          speakNormal.addEventListener('click', () => speakChinese(q.speakText, 0.92));
+        }
+        const speakSlow = document.getElementById('quiz-speak-slow');
+        if (speakSlow) {
+          speakSlow.addEventListener('click', () => speakChinese(q.speakText, 0.65));
+        }
+        const feedbackSpeak = document.getElementById('feedback-speak-btn');
+        if (feedbackSpeak) {
+          feedbackSpeak.addEventListener('click', () => speakChinese(q.speakText, 0.9));
+        }
+
+        const hintBtn = document.getElementById('quiz-listening-hint');
+        if (hintBtn) {
+          hintBtn.addEventListener('click', () => {
+            q.hintRevealed = true;
+            render();
+          });
+        }
+
+        document.querySelectorAll('[data-option-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (qz.checked) return;
+            playSFX('tap');
+            const idx = Number(btn.getAttribute('data-option-idx'));
+            qz.selectedOption = q.options[idx];
+            render();
+          });
+        });
+
+        const checkBtn = document.getElementById('quiz-check-btn');
+        if (checkBtn) {
+          checkBtn.addEventListener('click', handleCheckAnswer);
+        }
+
+        const nextBtn = document.getElementById('quiz-next-btn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', handleNextQuestion);
+        }
+      }
+
+      // Result View Buttons
+      const retryBtn = document.getElementById('result-retry-btn');
+      if (retryBtn && state.lastResult) {
+        retryBtn.addEventListener('click', () => startLesson(state.lastResult.lessonId));
+      }
+      const homeBtn = document.getElementById('result-home-btn');
+      if (homeBtn) {
+        homeBtn.addEventListener('click', () => {
+          playSFX('tap');
+          state.tab = 'home';
+          render();
+        });
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        playSFX('correct');
+        showToast('共有リンクをコピーしました！');
+      } catch (e) {
+        showToast('コピーできませんでした');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function handleCheckAnswer() {
+      const qz = state.quiz;
+      const q = qz.queue[0];
+      if (!q || qz.selectedOption === null || qz.checked) return;
+
+      qz.checked = true;
+      qz.totalAttempts += 1;
+      const correct = qz.selectedOption === q.answer;
+      qz.isCorrect = correct;
+
+      if (correct) {
+        playSFX('correct');
+        qz.answeredCorrectly += 1;
+        qz.combo += 1;
+        if (qz.combo > qz.maxCombo) qz.maxCombo = qz.combo;
+        if (q.vocabId && !state.progress.masteredIds.includes(q.vocabId)) {
+          state.progress.masteredIds.push(q.vocabId);
+          saveProgress();
+        }
+        if (q.speakText && q.type !== 'listening') {
+          setTimeout(() => speakChinese(q.speakText, 0.92), 180);
+        }
+      } else {
+        playSFX('wrong');
+        qz.combo = 0;
+        qz.hearts = Math.max(0, qz.hearts - 1);
+        const label = q.hanzi || q.highlight || q.badge;
+        if (!qz.missedItems.some(m => m.label === label && m.answer === q.answer)) {
+          qz.missedItems.push({ label, answer: q.answer });
+        }
+      }
+      render();
+    }
+
+    function handleNextQuestion() {
+      const qz = state.quiz;
+      const finishedQ = qz.queue.shift();
+
+      // If wrong and hearts remain, push back to end of queue for Duolingo-style review
+      if (!qz.isCorrect && qz.hearts > 0 && qz.retriedCount < 6) {
+        qz.retriedCount += 1;
+        qz.queue.push({
+          ...finishedQ,
+          options: shuffle(finishedQ.options),
+          hintRevealed: false
+        });
+      }
+
+      qz.selectedOption = null;
+      qz.checked = false;
+      qz.isCorrect = false;
+
+      if (qz.hearts === 0 || qz.queue.length === 0) {
+        finishLesson();
+        return;
+      }
+
+      render();
+      if (qz.queue[0] && qz.queue[0].type === 'listening') {
+        setTimeout(() => speakChinese(qz.queue[0].speakText, 0.92), 260);
+      }
+    }
+
+    function finishLesson() {
+      const qz = state.quiz;
+      const passed = qz.hearts > 0;
+      const earnedXp = passed ? 20 + qz.maxCombo * 2 : 5;
+      state.progress.xp += earnedXp;
+
+      if (passed && !state.progress.completedLessons.includes(qz.lessonId)) {
+        state.progress.completedLessons.push(qz.lessonId);
+      }
+      saveProgress();
+
+      state.lastResult = {
+        lessonId: qz.lessonId,
+        title: qz.title,
+        answeredCorrectly: qz.answeredCorrectly,
+        totalAttempts: qz.totalAttempts,
+        hearts: qz.hearts,
+        maxCombo: qz.maxCombo,
+        earnedXp,
+        missedItems: qz.missedItems
+      };
+      state.quiz = null;
+      state.tab = 'result';
+      render();
+
+      if (passed) {
+        playSFX('win');
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } });
+        }
+      }
+    }
+
+    // Modal Listeners
+    document.getElementById('modal-continue-btn').addEventListener('click', () => {
+      const modal = document.getElementById('exit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('modal-quit-btn').addEventListener('click', () => {
+      const modal = document.getElementById('exit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.quiz = null;
+      state.tab = 'home';
+      render();
+    });
+
+    // Keyboard shortcuts for desktop testing (1-4 to select, Enter to check/next)
+    window.addEventListener('keydown', (e) => {
+      if (state.tab !== 'quiz' || !state.quiz || !state.quiz.queue[0]) return;
+      const qz = state.quiz;
+      const q = qz.queue[0];
+      if (!qz.checked && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (q.options[idx] !== undefined) {
+          playSFX('tap');
+          qz.selectedOption = q.options[idx];
+          render();
+        }
+      } else if (e.key === 'Enter') {
+        if (!qz.checked && qz.selectedOption !== null) handleCheckAnswer();
+        else if (qz.checked) handleNextQuestion();
+      }
+    });
+
+    // Initial Render
+    render();
+  </script>
+</body>
+</html>
